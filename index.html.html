@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kolkata — City of Joy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8712A;
+    --terracotta: #C4522A;
+    --gold: #D4A843;
+    --cream: #F7F0E4;
+    --ink: #1A1208;
+    --deep: #2D1A0E;
+    --muted: #8B7355;
+    --green: #2E5947;
+    --teal: #1D7A6B;
+    --red: #B5322A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE TEXTURE ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: transparent;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(247,240,228,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(212,168,67,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    transition: color 0.4s;
+  }
+  nav.scrolled .nav-logo { color: var(--ink); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: rgba(247,240,228,0.8);
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--saffron) !important; }
+
+  /* ─── HERO ─── */
+  #hero {
+    position: relative;
+    height: 100vh; min-height: 650px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #1A0A04 0%, #2D1508 40%, #3D2010 70%, #1A0A04 100%);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(232,113,42,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 70% at 20% 80%, rgba(212,168,67,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(196,82,42,0.15) 0%, transparent 60%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0, var(--gold) 1px, transparent 0, transparent 50%);
+    background-size: 24px 24px;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    animation: heroIn 1.4s cubic-bezier(0.16,1,0.3,1) forwards;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    font-weight: 500;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 900;
+    line-height: 0.92;
+    color: var(--cream);
+    letter-spacing: -0.03em;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-style: italic;
+    color: rgba(247,240,228,0.65);
+    margin-top: 1.2rem;
+    font-weight: 300;
+  }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(247,240,228,0.4);
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+  .hero-scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, rgba(247,240,228,0.4), transparent);
+  }
+  .hero-tags {
+    display: flex; gap: 0.8rem; justify-content: center;
+    flex-wrap: wrap; margin-top: 2rem;
+  }
+  .hero-tag {
+    font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.35rem 0.9rem;
+    border: 1px solid rgba(212,168,67,0.35);
+    color: rgba(212,168,67,0.75);
+    border-radius: 2px;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 5rem 0; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--saffron); font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); }
+  .section-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; color: var(--muted);
+    font-style: italic; margin-top: 0.8rem;
+    max-width: 520px; line-height: 1.7;
+  }
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(to right, var(--saffron), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* ─── INTRO STRIP ─── */
+  #intro {
+    background: var(--ink);
+    padding: 4rem 0;
+  }
+  .intro-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border: 1px solid rgba(255,255,255,0.07);
+  }
+  .intro-stat {
+    padding: 2.5rem;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    text-align: center;
+  }
+  .intro-stat:last-child { border-right: none; }
+  .intro-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 900;
+    color: var(--gold); line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .intro-stat-label {
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(247,240,228,0.45); margin-top: 0.5rem;
+  }
+
+  /* ─── AREAS ─── */
+  #areas { background: var(--cream); }
+  .areas-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: end; margin-bottom: 3.5rem;
+  }
+  .areas-desc {
+    font-size: 0.9rem; color: var(--muted); line-height: 1.8;
+    max-width: 380px; align-self: end;
+  }
+  .areas-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px; background: rgba(26,18,8,0.08);
+    border: 1.5px solid rgba(26,18,8,0.08);
+  }
+  .area-card {
+    background: var(--cream);
+    padding: 2rem 1.8rem;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .area-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--saffron);
+    transition: height 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  .area-card:hover::before { height: 100%; }
+  .area-card:hover { background: #F2EAD8; transform: translateX(4px); }
+  .area-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem; color: var(--saffron);
+    letter-spacing: 0.15em; font-weight: 600;
+    margin-bottom: 0.8rem;
+  }
+  .area-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.5rem;
+  }
+  .area-tagline {
+    font-size: 0.8rem; color: var(--muted);
+    font-style: italic; margin-bottom: 1rem;
+  }
+  .area-spots {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  .spot-tag {
+    font-size: 0.67rem; padding: 0.25rem 0.6rem;
+    background: rgba(232,113,42,0.1);
+    color: var(--terracotta);
+    border-radius: 2px; letter-spacing: 0.05em;
+  }
+  .area-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+  /* ─── MAP LINKS ─── */
+  a.map-link {
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.3em;
+    transition: opacity 0.2s;
+  }
+  a.map-link:hover { opacity: 0.75; }
+  a.map-link::after {
+    content: '↗';
+    font-size: 0.7em;
+    opacity: 0.6;
+    font-style: normal;
+  }
+  .spot-tag a, a.spot-tag {
+    text-decoration: none;
+    color: inherit;
+    display: inline-flex; align-items: center; gap: 0.25em;
+  }
+  a.spot-tag:hover, .spot-tag a:hover { opacity: 0.75; text-decoration: underline; text-underline-offset: 2px; }
+  a.spot-tag::after, .spot-tag a::after { content: ' ↗'; font-size: 0.7em; opacity: 0.55; }
+  .food-rec-item a {
+    color: inherit; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.25em;
+    flex: 1;
+  }
+  .food-rec-item a:hover { text-decoration: underline; text-underline-offset: 2px; }
+  .food-rec-item a::after { content: ' ↗'; font-size: 0.65em; opacity: 0.5; }
+  .hotel-name a {
+    color: inherit; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.2em;
+  }
+  .hotel-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .hotel-name a::after { content: ' ↗'; font-size: 0.6em; opacity: 0.5; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+  .transport-tip a {
+    color: inherit; text-decoration: underline;
+    text-underline-offset: 2px; text-decoration-color: rgba(139,115,85,0.4);
+  }
+  .transport-tip a:hover { text-decoration-color: var(--saffron); }
+  .map-pin-btn {
+    display: inline-flex; align-items: center; gap: 0.4em;
+    font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--saffron); text-decoration: none;
+    margin-top: 0.9rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid rgba(232,113,42,0.3);
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .map-pin-btn:hover { background: var(--saffron); color: var(--cream); }
+  #food .map-pin-btn { color: var(--gold); border-color: rgba(212,168,67,0.3); }
+  #food .map-pin-btn:hover { background: var(--gold); color: var(--ink); }
+
+  /* ─── FOOD SECTION ─── */
+  #food { background: var(--deep); padding: 5.5rem 0; }
+  #food .section-title { color: var(--cream); }
+  #food .section-intro { color: rgba(247,240,228,0.5); }
+  .food-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 1.5px; background: rgba(247,240,228,0.04);
+    margin-top: 3rem;
+  }
+  .food-card {
+    background: rgba(247,240,228,0.04);
+    padding: 2.2rem;
+    transition: background 0.3s;
+    border: 1px solid rgba(247,240,228,0.06);
+  }
+  .food-card:hover { background: rgba(247,240,228,0.08); }
+  .food-card.featured {
+    grid-row: 1 / 3;
+    background: linear-gradient(160deg, rgba(232,113,42,0.15) 0%, rgba(212,168,67,0.08) 100%);
+    border-color: rgba(232,113,42,0.2);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .food-emoji { font-size: 2.2rem; margin-bottom: 1rem; }
+  .food-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.4rem;
+  }
+  .food-card.featured .food-name { font-size: 1.7rem; }
+  .food-type {
+    font-size: 0.68rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 0.8rem;
+  }
+  .food-desc { font-size: 0.83rem; color: rgba(247,240,228,0.5); line-height: 1.7; }
+  .food-card.featured .food-desc { font-size: 0.9rem; }
+  .food-recs {
+    margin-top: 1.5rem;
+    border-top: 1px solid rgba(247,240,228,0.08);
+    padding-top: 1.2rem;
+  }
+  .food-rec-label {
+    font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 0.6rem;
+  }
+  .food-rec-item {
+    font-size: 0.82rem; color: rgba(247,240,228,0.6);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(247,240,228,0.05);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .food-rec-item span {
+    font-size: 0.7rem; color: var(--gold); letter-spacing: 0.05em;
+  }
+
+  /* ─── TRANSPORT ─── */
+  #transport { background: var(--cream); }
+  .transport-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .transport-card {
+    border: 1.5px solid rgba(26,18,8,0.1);
+    padding: 2rem 1.6rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .transport-card:hover {
+    border-color: var(--saffron);
+    box-shadow: 0 8px 32px rgba(232,113,42,0.1);
+  }
+  .transport-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .transport-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.4rem;
+  }
+  .transport-price {
+    font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 0.8rem;
+  }
+  .transport-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+  .transport-tips {
+    margin-top: 1rem; padding-top: 0.8rem;
+    border-top: 1px solid rgba(26,18,8,0.07);
+  }
+  .transport-tip {
+    font-size: 0.76rem; color: var(--muted);
+    padding: 0.2rem 0; display: flex; gap: 0.5rem;
+  }
+  .transport-tip::before { content: '→'; color: var(--saffron); flex-shrink: 0; }
+
+  /* ─── HOTELS ─── */
+  #hotels { background: #F2E8D4; padding: 5.5rem 0; }
+  .hotels-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: end; margin-bottom: 3.5rem;
+  }
+  .hotels-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .hotel-card {
+    background: var(--cream);
+    border: 1px solid rgba(26,18,8,0.06);
+    overflow: hidden;
+    transition: transform 0.35s, box-shadow 0.35s;
+  }
+  .hotel-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(26,18,8,0.12);
+  }
+  .hotel-header {
+    padding: 1.8rem;
+    border-bottom: 1px solid rgba(26,18,8,0.06);
+  }
+  .hotel-tier {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .tier-luxury { color: var(--gold); }
+  .tier-mid { color: var(--teal); }
+  .tier-budget { color: var(--muted); }
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+  .hotel-area { font-size: 0.78rem; color: var(--muted); }
+  .hotel-body { padding: 1.4rem 1.8rem; }
+  .hotel-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--terracotta); margin-bottom: 0.6rem;
+  }
+  .hotel-price small {
+    font-size: 0.75rem; color: var(--muted);
+    font-family: 'DM Sans', sans-serif; font-weight: 400;
+  }
+  .hotel-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.65; }
+  .hotel-amenities {
+    display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem;
+  }
+  .amenity {
+    font-size: 0.65rem; padding: 0.2rem 0.55rem;
+    border: 1px solid rgba(26,18,8,0.1);
+    color: var(--muted); border-radius: 2px;
+  }
+
+  /* ─── TIPS ─── */
+  #tips { background: var(--ink); padding: 5.5rem 0; }
+  #tips .section-title { color: var(--cream); }
+  .tips-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 2rem; margin-top: 3rem;
+  }
+  .tip-block {
+    padding: 2rem;
+    border: 1px solid rgba(247,240,228,0.07);
+    transition: border-color 0.3s;
+  }
+  .tip-block:hover { border-color: rgba(232,113,42,0.3); }
+  .tip-block-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .tip-block-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--cream); margin-bottom: 0.8rem;
+  }
+  .tip-list { list-style: none; }
+  .tip-list li {
+    font-size: 0.83rem; color: rgba(247,240,228,0.55);
+    padding: 0.35rem 0;
+    border-bottom: 1px solid rgba(247,240,228,0.05);
+    display: flex; gap: 0.6rem; align-items: flex-start;
+    line-height: 1.5;
+  }
+  .tip-list li::before { content: '◆'; color: var(--gold); font-size: 0.5rem; margin-top: 0.35rem; flex-shrink: 0; }
+
+  /* ─── SEASONS ─── */
+  #seasons { background: var(--cream); }
+  .seasons-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1.5px; background: rgba(26,18,8,0.08);
+    margin-top: 3rem;
+  }
+  .season-card { background: var(--cream); padding: 2.2rem 1.8rem; }
+  .season-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .season-months {
+    font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 1rem;
+  }
+  .season-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+  .season-rating {
+    display: flex; gap: 3px; margin-top: 1rem;
+  }
+  .star { font-size: 0.9rem; }
+  .star.filled { color: var(--gold); }
+  .star.empty { color: rgba(26,18,8,0.15); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0F0804;
+    padding: 3rem;
+    text-align: center;
+    border-top: 1px solid rgba(247,240,228,0.05);
+  }
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 900;
+    color: var(--cream); letter-spacing: -0.02em;
+  }
+  .footer-sub {
+    font-size: 0.75rem; color: rgba(247,240,228,0.25);
+    margin-top: 0.5rem; letter-spacing: 0.1em;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s cubic-bezier(0.4,0,0.2,1), transform 0.7s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .areas-header, .hotels-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .areas-grid { grid-template-columns: 1fr 1fr; }
+    .food-grid { grid-template-columns: 1fr 1fr; }
+    .food-card.featured { grid-row: auto; }
+    .transport-grid { grid-template-columns: 1fr 1fr; }
+    .hotels-grid { grid-template-columns: 1fr 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .seasons-grid { grid-template-columns: 1fr 1fr; }
+    .intro-grid { grid-template-columns: 1fr; }
+    .intro-stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  }
+  @media (max-width: 600px) {
+    .areas-grid, .transport-grid, .hotels-grid, .seasons-grid, .food-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">কলকাতা</div>
+  <ul class="nav-links">
+    <li><a href="#areas">Areas</a></li>
+    <li><a href="#food">Food</a></li>
+    <li><a href="#transport">Transport</a></li>
+    <li><a href="#hotels">Stay</a></li>
+    <li><a href="#tips">Tips</a></li>
+    <li><a href="#seasons">When to Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">A foreigner's guide to</div>
+    <h1 class="hero-title">Kol<em>kata</em></h1>
+    <p class="hero-subtitle">Where history breathes, colour riots, and every lane has a story</p>
+    <div class="hero-tags">
+      <div class="hero-tag">West Bengal, India</div>
+      <div class="hero-tag">City of Joy</div>
+      <div class="hero-tag">Cultural Capital</div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- INTRO STATS -->
+<section id="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-stat">
+        <div class="intro-stat-num">~15M</div>
+        <div class="intro-stat-label">Population</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">300+</div>
+        <div class="intro-stat-label">Years of History</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">5 Nobel</div>
+        <div class="intro-stat-label">Laureates Born Here</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AREAS -->
+<section id="areas">
+  <div class="container">
+    <div class="areas-header reveal">
+      <div>
+        <div class="section-label">Explore by Neighbourhood</div>
+        <h2 class="section-title">The City<br>by <em>Area</em></h2>
+        <div class="divider"></div>
+      </div>
+      <p class="areas-desc">Kolkata is a city of distinct neighbourhoods, each with its own rhythm, architecture, and personality. From the grand colonial spine of B.B.D. Bagh to the bohemian lanes of Gariahat — here's where to go.</p>
+    </div>
+    <div class="areas-grid reveal">
+      <div class="area-card">
+        <div class="area-num">01</div>
+        <div class="area-name">B.B.D. Bagh & Dalhousie</div>
+        <div class="area-tagline">Colonial grandeur & the old heart of the city</div>
+        <p class="area-desc">The historic commercial and administrative hub, lined with Indo-Gothic and neoclassical buildings. Home to the Writers' Building, the GPO, and the atmospheric Howrah Bridge across the Hooghly river.</p>
+        <div class="area-spots">
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Howrah+Bridge+Kolkata" target="_blank" rel="noopener">Howrah Bridge</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Victoria+Memorial+Kolkata" target="_blank" rel="noopener">Victoria Memorial</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Writers+Building+Kolkata" target="_blank" rel="noopener">Writers' Bldg</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Strand+Road+Kolkata" target="_blank" rel="noopener">Strand Road</a>
+        </div>
+        <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=BBD+Bagh+Dalhousie+Kolkata" target="_blank" rel="noopener">🗺 View Area on Maps</a>
+      </div>
+      <div class="area-card">
+        <div class="area-num">02</div>
+        <div class="area-name">Park Street & Maidan</div>
+        <div class="area-tagline">Cafés, culture, and the city's green lung</div>
+        <p class="area-desc">Park Street is Kolkata's cosmopolitan spine — buzzing restaurants, old jazz clubs, and the legendary Oxford Bookstore. The adjacent Maidan is a vast green expanse with Kolkata's iconic landmarks.</p>
+        <div class="area-spots">
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Park+Street+Kolkata" target="_blank" rel="noopener">Park Street</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Maidan+Kolkata" target="_blank" rel="noopener">Maidan</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Eden+Gardens+Kolkata" target="_blank" rel="noopener">Eden Gardens</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Fort+William+Kolkata" target="_blank" rel="noopener">Fort William</a>
+        </div>
+        <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=Park+Street+Maidan+Kolkata" target="_blank" rel="noopener">🗺 View Area on Maps</a>
+      </div>
+      <div class="area-card">
+        <div class="area-num">03</div>
+        <div class="area-name">North Kolkata</div>
+        <div class="area-tagline">The Bengali soul — old mansions & trams</div>
+        <p class="area-desc">The oldest and most culturally layered part of the city. Ancient temples, crumbling zamindar mansions (rajbaris), the chaotic beauty of Shyambazar and Shobhabazar, and the intellectual Kumartuli potter's quarter.</p>
+        <div class="area-spots">
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Kumartuli+Kolkata" target="_blank" rel="noopener">Kumartuli</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Marble+Palace+Kolkata" target="_blank" rel="noopener">Marble Palace</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Dakshineswar+Temple+Kolkata" target="_blank" rel="noopener">Dakshineswar</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=College+Street+Kolkata" target="_blank" rel="noopener">College Street</a>
+        </div>
+        <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=North+Kolkata" target="_blank" rel="noopener">🗺 View Area on Maps</a>
+      </div>
+      <div class="area-card">
+        <div class="area-num">04</div>
+        <div class="area-name">Chinatown (Tiretti Bazaar)</div>
+        <div class="area-tagline">India's oldest & last Chinese quarter</div>
+        <p class="area-desc">A unique corner of Kolkata preserving a century-old Hakka Chinese community. Tong momo at dawn, paper dragon workshops, and Buddhist temples squeezed between Bengali buildings.</p>
+        <div class="area-spots">
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Tiretti+Bazaar+Kolkata" target="_blank" rel="noopener">Tiretti Bazaar</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Kim+Fah+Temple+Kolkata+Chinatown" target="_blank" rel="noopener">Kim Fah Temple</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Tiretti+Bazaar+dim+sum+Kolkata" target="_blank" rel="noopener">Momos & Dim Sum</a>
+        </div>
+        <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=Tiretti+Bazaar+Chinatown+Kolkata" target="_blank" rel="noopener">🗺 View Area on Maps</a>
+      </div>
+      <div class="area-card">
+        <div class="area-num">05</div>
+        <div class="area-name">Kalighat & South Kolkata</div>
+        <div class="area-tagline">Pilgrimage, art & leafy suburbs</div>
+        <p class="area-desc">Kalighat temple is one of the holiest Shakti shrines in India and gave the city its name. Nearby, the Kalighat folk-painting tradition flourishes. The south is cooler, quieter, and home to superb restaurants.</p>
+        <div class="area-spots">
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Kalighat+Temple+Kolkata" target="_blank" rel="noopener">Kalighat Temple</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Birla+Mandir+Kolkata" target="_blank" rel="noopener">Birla Mandir</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Alipore+Zoo+Kolkata" target="_blank" rel="noopener">Alipore Zoo</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Tollygunge+Kolkata" target="_blank" rel="noopener">Tollygunge</a>
+        </div>
+        <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=Kalighat+South+Kolkata" target="_blank" rel="noopener">🗺 View Area on Maps</a>
+      </div>
+      <div class="area-card">
+        <div class="area-num">06</div>
+        <div class="area-name">Salt Lake & New Town</div>
+        <div class="area-tagline">The modern, planned face of the city</div>
+        <p class="area-desc">Planned townships built on reclaimed marshland, now housing Kolkata's IT industry, malls, and the spectacular eco park and Biswa Bangla Gate. A contrast to the organic chaos of old Kolkata.</p>
+        <div class="area-spots">
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Eco+Park+New+Town+Kolkata" target="_blank" rel="noopener">Eco Park</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Biswa+Bangla+Gate+New+Town+Kolkata" target="_blank" rel="noopener">Biswa Bangla Gate</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=Nicco+Park+Kolkata" target="_blank" rel="noopener">Nicco Park</a>
+          <a class="spot-tag" href="https://www.google.com/maps/search/?api=1&query=City+Centre+Salt+Lake+Kolkata" target="_blank" rel="noopener">City Centre</a>
+        </div>
+        <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=Salt+Lake+New+Town+Kolkata" target="_blank" rel="noopener">🗺 View Area on Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOD -->
+<section id="food">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="color:var(--gold)">What to Eat & Where</div>
+      <h2 class="section-title" style="color:var(--cream)">A City That<br><em>Lives to Eat</em></h2>
+      <p class="section-intro">Bengali cuisine is one of India's most refined — an intricate balance of sweet, sour, bitter, and spice. Street food here is elevated to an art form.</p>
+    </div>
+    <div class="food-grid reveal">
+      <div class="food-card featured">
+        <div>
+          <div class="food-emoji">🍛</div>
+          <div class="food-type">Must Try Dish</div>
+          <div class="food-name">Kosha Mangsho</div>
+          <p class="food-desc">Slow-cooked mutton curry, caramelised and thick, served with luchis (puris) or rice. The pinnacle of Bengali home cooking — rich, dark, and deeply spiced. Any local will guide you to their favourite adda for this.</p>
+        </div>
+        <div class="food-recs">
+          <div class="food-rec-label">Where to find it</div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Golbari+Shyambazar+Kolkata" target="_blank" rel="noopener">Golbari, Shyambazar</a> <span>Since 1918</span></div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Saptapadi+Restaurant+Park+Street+Kolkata" target="_blank" rel="noopener">Saptapadi, Park Street</a> <span>Classic</span></div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Bhojohori+Manna+Ekdalia+Kolkata" target="_blank" rel="noopener">Bhojohori Manna, Ekdalia</a> <span>Popular</span></div>
+        </div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🦐</div>
+        <div class="food-type">Seafood</div>
+        <div class="food-name">Chingri Malaikari</div>
+        <p class="food-desc">Prawn in a silky coconut milk and spice gravy. Kolkata's love affair with prawns is legendary — especially the giant Golda Chingri.</p>
+        <div class="food-recs">
+          <div class="food-rec-label">Try at</div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=6+Ballygunge+Place+Restaurant+Kolkata" target="_blank" rel="noopener">6 Ballygunge Place</a> <span>Upscale</span></div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Kasturi+Restaurant+Park+Circus+Kolkata" target="_blank" rel="noopener">Kasturi, Park Circus</a> <span>Local gem</span></div>
+        </div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🍬</div>
+        <div class="food-type">Sweets</div>
+        <div class="food-name">Mishti & Rosogolla</div>
+        <p class="food-desc">Bengalis take their sweets extremely seriously. The soft, spongy Rosogolla and caramelised Mishti Doi are iconic. Visit any mishti-r dokan (sweet shop) for a bewildering, wonderful array.</p>
+        <div class="food-recs">
+          <div class="food-rec-label">Best shops</div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=KC+Das+Sweets+Esplanade+Kolkata" target="_blank" rel="noopener">K.C. Das, Esplanade</a> <span>Since 1844</span></div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Balaram+Mullick+Radharaman+Mullick+Bhowanipore+Kolkata" target="_blank" rel="noopener">Balaram Mullick, Bhowanipore</a> <span>Premium</span></div>
+        </div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">🥙</div>
+        <div class="food-type">Street Food</div>
+        <div class="food-name">Kati Roll & Puchka</div>
+        <p class="food-desc">The Kati Roll (paratha wrapped around egg & kebab) was born on Park Street. Puchka — tamarind water in crisp shells — is the city's universal street snack. Indulge fearlessly.</p>
+        <div class="food-recs">
+          <div class="food-rec-label">Street icons</div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Nizams+Restaurant+New+Market+Kolkata" target="_blank" rel="noopener">Nizam's, New Market</a> <span>Original</span></div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Dacres+Lane+Kolkata" target="_blank" rel="noopener">Dacres Lane stalls</a> <span>Lunchtime bustle</span></div>
+        </div>
+      </div>
+      <div class="food-card">
+        <div class="food-emoji">☕</div>
+        <div class="food-type">Café Culture</div>
+        <div class="food-name">Addas & Coffee Houses</div>
+        <p class="food-desc">Kolkata's intellectual tradition lives in its coffee houses. The iconic Indian Coffee House on College Street has hosted debates, poetry, and revolution for 70+ years over strong filter coffee.</p>
+        <div class="food-recs">
+          <div class="food-rec-label">For the adda</div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Indian+Coffee+House+College+Street+Kolkata" target="_blank" rel="noopener">Indian Coffee House, College St</a> <span>Iconic</span></div>
+          <div class="food-rec-item"><a href="https://www.google.com/maps/search/?api=1&query=Flurys+Park+Street+Kolkata" target="_blank" rel="noopener">Flury's, Park Street</a> <span>Since 1927</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSPORT -->
+<section id="transport">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Getting Around</div>
+      <h2 class="section-title">Navigate<br>the <em>City</em></h2>
+      <div class="divider"></div>
+      <p class="section-intro">Kolkata has an endearing mix of the very old and the new — the Metro is the fastest, but the tram is the most memorable.</p>
+    </div>
+    <div class="transport-grid reveal">
+      <div class="transport-card">
+        <div class="transport-icon">🚇</div>
+        <div class="transport-name">Kolkata Metro</div>
+        <div class="transport-price">₹5 – ₹25 per ride</div>
+        <p class="transport-desc">India's oldest metro system. Fast, air-conditioned, and the best way to avoid traffic on the main North–South spine. Multiple lines now cover the city including East–West (underwater!).</p>
+        <div class="transport-tips">
+          <div class="transport-tip">Runs 7am–9:45pm, every few minutes</div>
+          <div class="transport-tip">Smart cards available at stations</div>
+          <div class="transport-tip">Women-only coaches in each train</div>
+        </div>
+      </div>
+      <div class="transport-card">
+        <div class="transport-icon">🚕</div>
+        <div class="transport-name">App Cabs & Autos</div>
+        <div class="transport-price">₹80–₹300 typical fare</div>
+        <p class="transport-desc">Ola and Uber are widely available. For shorter distances, yellow taxis (ask for meter) or shared autos running fixed routes are the local choice.</p>
+        <div class="transport-tips">
+          <div class="transport-tip">Always use the app meter — avoid negotiation</div>
+          <div class="transport-tip">Auto-rickshaws won't go everywhere; ask locals</div>
+          <div class="transport-tip">Surge pricing during Durga Puja is very real</div>
+        </div>
+      </div>
+      <div class="transport-card">
+        <div class="transport-icon">🚃</div>
+        <div class="transport-name">Trams</div>
+        <div class="transport-price">₹7 flat fare</div>
+        <p class="transport-desc">India's only remaining tram network is uniquely Kolkata — slow, rattling, and utterly charming. A ride through Maidan or Esplanade is a living museum of the city.</p>
+        <div class="transport-tips">
+          <div class="transport-tip">Routes cover central & south Kolkata mainly</div>
+          <div class="transport-tip">Not the fastest; best enjoyed as an experience</div>
+          <div class="transport-tip">Morning trams are less crowded</div>
+        </div>
+      </div>
+      <div class="transport-card">
+        <div class="transport-icon">⛵</div>
+        <div class="transport-name">River Ferries</div>
+        <div class="transport-price">₹6–₹15 per crossing</div>
+        <p class="transport-desc">Ferries across the Hooghly are not just transport — they're one of Kolkata's greatest experiences. Cross to Howrah at dawn for the best view of the bridges and the ghats.</p>
+        <div class="transport-tips">
+          <div class="transport-tip">Jetties at <a href="https://www.google.com/maps/search/?api=1&query=Fairlie+Place+Ferry+Ghat+Kolkata" target="_blank" rel="noopener">Fairlie Place</a>, <a href="https://www.google.com/maps/search/?api=1&query=Armenian+Ghat+Kolkata" target="_blank" rel="noopener">Armenian Ghat</a> & more</div>
+          <div class="transport-tip">Boats to <a href="https://www.google.com/maps/search/?api=1&query=Belur+Math+Kolkata" target="_blank" rel="noopener">Belur Math</a> & <a href="https://www.google.com/maps/search/?api=1&query=Dakshineswar+Temple+Kolkata" target="_blank" rel="noopener">Dakshineswar</a> available</div>
+          <div class="transport-tip">Go at sunset for extraordinary light</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOTELS -->
+<section id="hotels">
+  <div class="container">
+    <div class="hotels-header reveal">
+      <div>
+        <div class="section-label">Where to Stay</div>
+        <h2 class="section-title">Rest Your<br>Head in <em>Style</em></h2>
+        <div class="divider"></div>
+      </div>
+      <p class="areas-desc">From heritage palaces on the banks of the Hooghly to budget guesthouses in bohemian neighbourhoods — Kolkata has accommodation for every type of traveller.</p>
+    </div>
+    <div class="hotels-grid reveal">
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-tier tier-luxury">✦ Luxury</div>
+          <div class="hotel-name"><a href="https://www.google.com/maps/search/?api=1&query=The+Oberoi+Grand+Kolkata" target="_blank" rel="noopener">The Oberoi Grand</a></div>
+          <div class="hotel-area">Chowringhee Road</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-price">₹12,000+ <small>/ night</small> <small style="color:var(--muted);font-size:0.7rem;">(≈ $145+)</small></div>
+          <p class="hotel-desc">A Victorian landmark on Chowringhee, the Oberoi Grand is a timeless institution. White-pillared façade, impeccable service, and a swimming pool in the middle of one of the world's busiest cities.</p>
+          <div class="hotel-amenities">
+            <span class="amenity">Pool</span>
+            <span class="amenity">Spa</span>
+            <span class="amenity">Fine Dining</span>
+            <span class="amenity">Heritage Building</span>
+          </div>
+          <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=The+Oberoi+Grand+Kolkata" target="_blank" rel="noopener">🗺 Get Directions</a>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-tier tier-luxury">✦ Luxury</div>
+          <div class="hotel-name"><a href="https://www.google.com/maps/search/?api=1&query=ITC+Royal+Bengal+Kolkata" target="_blank" rel="noopener">ITC Royal Bengal</a></div>
+          <div class="hotel-area">New Town, Rajarhat</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-price">₹9,500+ <small>/ night</small> <small style="color:var(--muted);font-size:0.7rem;">(≈ $115+)</small></div>
+          <p class="hotel-desc">Kolkata's tallest hotel and a showpiece of modern luxury. Stunning city views, the famous Dum Pukht restaurant for royal Awadhi cuisine, and impeccable rooms.</p>
+          <div class="hotel-amenities">
+            <span class="amenity">Rooftop Pool</span>
+            <span class="amenity">Multiple Restaurants</span>
+            <span class="amenity">Spa</span>
+            <span class="amenity">City Views</span>
+          </div>
+          <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=ITC+Royal+Bengal+Kolkata" target="_blank" rel="noopener">🗺 Get Directions</a>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-tier tier-mid">◈ Mid-Range</div>
+          <div class="hotel-name"><a href="https://www.google.com/maps/search/?api=1&query=Swissotel+Kolkata+New+Town" target="_blank" rel="noopener">Swissôtel Kolkata</a></div>
+          <div class="hotel-area">New Town</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-price">₹5,000–8,000 <small>/ night</small> <small style="color:var(--muted);font-size:0.7rem;">(≈ $60–$96)</small></div>
+          <p class="hotel-desc">Clean, international standards with great value. Part of the City Centre II complex — easy access to malls and the airport. A reliable choice for the business or leisure traveller.</p>
+          <div class="hotel-amenities">
+            <span class="amenity">Pool</span>
+            <span class="amenity">Gym</span>
+            <span class="amenity">Airport Access</span>
+          </div>
+          <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=Swissotel+Kolkata+New+Town" target="_blank" rel="noopener">🗺 Get Directions</a>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-tier tier-mid">◈ Mid-Range</div>
+          <div class="hotel-name"><a href="https://www.google.com/maps/search/?api=1&query=Lytton+Hotel+Sudder+Street+Kolkata" target="_blank" rel="noopener">Lytton Hotel</a></div>
+          <div class="hotel-area">Sudder Street</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-price">₹2,500–4,500 <small>/ night</small> <small style="color:var(--muted);font-size:0.7rem;">(≈ $30–$54)</small></div>
+          <p class="hotel-desc">A charming heritage hotel in the backpacker-friendly Sudder Street area — steps from the Indian Museum, New Market, and Park Street. Great for first-time visitors wanting central location.</p>
+          <div class="hotel-amenities">
+            <span class="amenity">Central Location</span>
+            <span class="amenity">Heritage Character</span>
+            <span class="amenity">Restaurant</span>
+          </div>
+          <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=Lytton+Hotel+Sudder+Street+Kolkata" target="_blank" rel="noopener">🗺 Get Directions</a>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-tier tier-budget">◇ Budget</div>
+          <div class="hotel-name"><a href="https://www.google.com/maps/search/?api=1&query=Sudder+Street+Guesthouses+Kolkata" target="_blank" rel="noopener">Sudder Street Guesthouses</a></div>
+          <div class="hotel-area">Taltala / Central</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-price">₹600–1,800 <small>/ night</small> <small style="color:var(--muted);font-size:0.7rem;">(≈ $7–$22)</small></div>
+          <p class="hotel-desc">Sudder Street is Kolkata's traditional backpacker hub. Dozens of guesthouses ranging from basic to comfortable. The street has a distinct cosmopolitan, traveller energy with cheap cafés and tour agencies.</p>
+          <div class="hotel-amenities">
+            <span class="amenity">Budget-Friendly</span>
+            <span class="amenity">Walking Distance to Sights</span>
+            <span class="amenity">Traveller Community</span>
+          </div>
+          <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=Sudder+Street+Kolkata" target="_blank" rel="noopener">🗺 View on Maps</a>
+        </div>
+      </div>
+      <div class="hotel-card">
+        <div class="hotel-header">
+          <div class="hotel-tier tier-budget">◇ Unique Stay</div>
+          <div class="hotel-name"><a href="https://www.google.com/maps/search/?api=1&query=heritage+homestay+North+Kolkata" target="_blank" rel="noopener">Heritage Homestays</a></div>
+          <div class="hotel-area">North Kolkata</div>
+        </div>
+        <div class="hotel-body">
+          <div class="hotel-price">₹1,500–4,000 <small>/ night</small> <small style="color:var(--muted);font-size:0.7rem;">(≈ $18–$48)</small></div>
+          <p class="hotel-desc">A growing number of old zamindar homes in North Kolkata offer curated homestay experiences — colonial furniture, home-cooked Bengali meals, and genuine family hospitality. Truly immersive.</p>
+          <div class="hotel-amenities">
+            <span class="amenity">Home-cooked Meals</span>
+            <span class="amenity">Cultural Immersion</span>
+            <span class="amenity">Heritage Architecture</span>
+          </div>
+          <a class="map-pin-btn" href="https://www.google.com/maps/search/?api=1&query=heritage+homestay+North+Kolkata" target="_blank" rel="noopener">🗺 Search on Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label" style="color:var(--gold)">Essential Knowledge</div>
+      <h2 class="section-title">Before You<br><em>Arrive</em></h2>
+    </div>
+    <div class="tips-grid reveal">
+      <div class="tip-block">
+        <div class="tip-block-icon">🌡️</div>
+        <div class="tip-block-title">Weather & Clothing</div>
+        <ul class="tip-list">
+          <li>Kolkata is tropical — hot and humid for most of the year</li>
+          <li>October–February is the sweet spot: pleasant 14–28°C</li>
+          <li>Monsoon (June–September) is dramatic but can disrupt travel</li>
+          <li>Always carry light, breathable cotton clothing</li>
+          <li>Cover shoulders/knees when visiting temples</li>
+        </ul>
+      </div>
+      <div class="tip-block">
+        <div class="tip-block-icon">💰</div>
+        <div class="tip-block-title">Money & Payments</div>
+        <ul class="tip-list">
+          <li>Cash (INR) is still king for street food, trams, and markets</li>
+          <li>ATMs are widely available; SBI and HDFC are most reliable</li>
+          <li>UPI (QR code scanning) accepted almost everywhere now</li>
+          <li>Inform your bank before arriving to avoid card blocks</li>
+          <li>Budget ₹1,500–3,000/day for comfortable mid-range travel</li>
+        </ul>
+      </div>
+      <div class="tip-block">
+        <div class="tip-block-icon">📱</div>
+        <div class="tip-block-title">SIM & Connectivity</div>
+        <ul class="tip-list">
+          <li>Buy an Airtel or Jio SIM at the airport — show your passport</li>
+          <li>4G coverage is excellent across the city</li>
+          <li>Most hotels, cafés, and restaurants offer free Wi-Fi</li>
+          <li>Download Google Maps offline maps for North Kolkata's lanes</li>
+          <li>Ola and Uber apps are essential for cab transport</li>
+        </ul>
+      </div>
+      <div class="tip-block">
+        <div class="tip-block-icon">🙏</div>
+        <div class="tip-block-title">Cultural Etiquette</div>
+        <ul class="tip-list">
+          <li>Remove shoes before entering temples and some homes</li>
+          <li>Kolkatans are warm, intellectual, and eager to chat — embrace it</li>
+          <li>Bargaining is expected in markets but not in restaurants or shops</li>
+          <li>Public displays of affection are frowned upon</li>
+          <li>Eating with your right hand is the local custom</li>
+        </ul>
+      </div>
+      <div class="tip-block">
+        <div class="tip-block-icon">🏥</div>
+        <div class="tip-block-title">Health & Safety</div>
+        <ul class="tip-list">
+          <li>Drink only bottled or filtered water — always</li>
+          <li>Street food is generally safe at busy, popular stalls</li>
+          <li>Apollo Gleneagles and Fortis Hospitals are world-class</li>
+          <li>Carry insect repellent for outdoor evenings</li>
+          <li>Emergency number: 112 (Police/Ambulance/Fire)</li>
+        </ul>
+      </div>
+      <div class="tip-block">
+        <div class="tip-block-icon">🎭</div>
+        <div class="tip-block-title">Festivals to Plan Around</div>
+        <ul class="tip-list">
+          <li>Durga Puja (Oct): Kolkata's grandest festival — the whole city transforms</li>
+          <li>Kali Puja (Oct/Nov): Spectacular nighttime celebrations</li>
+          <li>Saraswati Puja (Jan/Feb): Students, flowers, and yellow everywhere</li>
+          <li>Christmas on Park Street: A beloved Kolkata tradition</li>
+          <li>Kolkata International Film Festival (Nov): World-class cinema</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section id="seasons">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">When to Visit</div>
+      <h2 class="section-title">The Right<br><em>Season</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="seasons-grid reveal">
+      <div class="season-card">
+        <div class="season-name">Winter</div>
+        <div class="season-months">November – February</div>
+        <p class="season-desc">The best time to visit. Clear skies, cool evenings, and the city's biggest cultural events including Durga Puja, Kali Puja, Christmas on Park Street and the Book Fair.</p>
+        <div class="season-rating">
+          <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+        </div>
+      </div>
+      <div class="season-card">
+        <div class="season-name">Spring</div>
+        <div class="season-months">March – May</div>
+        <p class="season-desc">Getting warm and eventually hot. March can still be pleasant. By May, temperatures hit 40°C+. Holi (March) is celebrated exuberantly. Best avoided in May.</p>
+        <div class="season-rating">
+          <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+      </div>
+      <div class="season-card">
+        <div class="season-name">Monsoon</div>
+        <div class="season-months">June – September</div>
+        <p class="season-desc">Intense, atmospheric, and challenging. Streets flood dramatically, the city turns lush and green, and the Hooghly river swells magnificently. For the adventurous traveller only.</p>
+        <div class="season-rating">
+          <span class="star filled">★</span><span class="star filled">★</span><span class="star empty">★</span><span class="star empty">★</span><span class="star empty">★</span>
+        </div>
+      </div>
+      <div class="season-card">
+        <div class="season-name">Autumn</div>
+        <div class="season-months">October – November</div>
+        <p class="season-desc">Arguably the most magical time. Post-monsoon green, Durga Puja (October) transforms every neighbourhood into an open-air art gallery, and the air turns crisp and golden.</p>
+        <div class="season-rating">
+          <span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span><span class="star filled">★</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- GUIDE SECTION -->
+<section id="guide" style="background: linear-gradient(160deg, #1A0A04 0%, #2D1508 50%, #1A0A04 100%); padding: 6rem 0; position: relative; overflow: hidden;">
+  <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(212,168,67,0.04) 0,rgba(212,168,67,0.04) 1px,transparent 0,transparent 50%);background-size:28px 28px;pointer-events:none;"></div>
+  <div class="container" style="position:relative;z-index:2;">
+
+    <!-- Section header -->
+    <div class="reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:3.5rem;">
+      <div>
+        <div class="section-label" style="color:var(--gold)">Your Pocket Companion</div>
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;line-height:1.05;letter-spacing:-0.02em;color:var(--cream);">The <em style="font-style:italic;color:var(--saffron);">Complete</em><br>Kolkata Guide</h2>
+        <div style="width:60px;height:2px;background:linear-gradient(to right,var(--gold),transparent);margin:1.5rem 0;"></div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:rgba(247,240,228,0.55);font-style:italic;line-height:1.7;">A beautifully typeset, printable PDF guide — everything you need for 4 days in the City of Joy. No internet required once downloaded.</p>
+      </div>
+      <div>
+        <!-- PDF preview mockup -->
+        <div style="background:linear-gradient(135deg,#1A0A04,#2D1508);border:1px solid rgba(212,168,67,0.25);padding:2.5rem 2rem;position:relative;box-shadow:0 40px 80px rgba(0,0,0,0.5);">
+          <div style="background:var(--saffron);height:6px;width:100%;margin-bottom:2rem;border-radius:1px;"></div>
+          <div style="font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;color:var(--cream);letter-spacing:-0.02em;line-height:1;margin-bottom:0.4rem;">KOLKATA</div>
+          <div style="font-size:0.75rem;letter-spacing:0.2em;color:var(--gold);margin-bottom:1.5rem;text-transform:uppercase;">4-Day Travel Guide</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <div style="font-size:0.75rem;color:rgba(247,240,228,0.4);display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--saffron);">◆</span> 4-Day Itinerary with timings</div>
+            <div style="font-size:0.75rem;color:rgba(247,240,228,0.4);display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--saffron);">◆</span> Seasonal guide (all 4 seasons)</div>
+            <div style="font-size:0.75rem;color:rgba(247,240,228,0.4);display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--saffron);">◆</span> Top restaurants & street food</div>
+            <div style="font-size:0.75rem;color:rgba(247,240,228,0.4);display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--saffron);">◆</span> Hotels for every budget</div>
+            <div style="font-size:0.75rem;color:rgba(247,240,228,0.4);display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--saffron);">◆</span> Transport, tips & etiquette</div>
+            <div style="font-size:0.75rem;color:rgba(247,240,228,0.4);display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--saffron);">◆</span> 12 pages, A4 printable</div>
+          </div>
+          <div style="background:var(--gold);height:4px;width:100%;margin-top:2rem;border-radius:1px;"></div>
+          <div style="position:absolute;top:-12px;right:20px;background:var(--saffron);color:var(--cream);font-size:0.65rem;font-weight:700;letter-spacing:0.1em;padding:0.3rem 0.8rem;text-transform:uppercase;">PDF Guide</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Price + CTA -->
+    <div class="reveal" style="display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center;">
+      <div style="display:flex;align-items:baseline;gap:0.5rem;justify-content:center;">
+        <span style="font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:900;color:var(--cream);line-height:1;">$2</span>
+        <span style="font-size:0.8rem;color:rgba(247,240,228,0.4);letter-spacing:0.1em;text-transform:uppercase;">one-time · instant download</span>
+      </div>
+      <p style="font-size:0.82rem;color:rgba(247,240,228,0.4);max-width:400px;line-height:1.6;">Less than a cup of chai. A complete, carefully researched companion for your Kolkata trip.</p>
+      <button onclick="document.getElementById('payModal').style.display='flex'"
+        style="font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;
+               background:var(--saffron);color:var(--cream);border:none;cursor:pointer;
+               padding:1rem 3rem;transition:background 0.3s,transform 0.2s;border-radius:2px;">
+        Get the Guide — $2
+      </button>
+      <div style="display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;">
+        <span style="font-size:0.72rem;color:rgba(247,240,228,0.3);display:flex;align-items:center;gap:0.35em;">🔒 Secure checkout</span>
+        <span style="font-size:0.72rem;color:rgba(247,240,228,0.3);display:flex;align-items:center;gap:0.35em;">⚡ Instant PDF download</span>
+        <span style="font-size:0.72rem;color:rgba(247,240,228,0.3);display:flex;align-items:center;gap:0.35em;">📄 No account needed</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PAYMENT MODAL -->
+<div id="payModal" style="display:none;position:fixed;inset:0;z-index:9000;align-items:center;justify-content:center;padding:1rem;background:rgba(10,5,2,0.88);backdrop-filter:blur(8px);">
+  <div id="payBox" style="background:#1C100A;border:1px solid rgba(212,168,67,0.2);max-width:440px;width:100%;padding:2.5rem;position:relative;box-shadow:0 40px 100px rgba(0,0,0,0.7);">
+    <button onclick="closeModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:rgba(247,240,228,0.4);cursor:pointer;font-size:1.3rem;line-height:1;">✕</button>
+
+    <!-- Header -->
+    <div style="margin-bottom:2rem;">
+      <div style="font-size:0.65rem;letter-spacing:0.2em;color:var(--saffron);text-transform:uppercase;margin-bottom:0.5rem;">Complete Your Purchase</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;color:var(--cream);margin-bottom:0.3rem;">Kolkata 4-Day Guide</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:0.8rem;color:rgba(247,240,228,0.4);">PDF · Instant Download</span>
+        <span style="font-size:1.4rem;font-weight:700;color:var(--gold);font-family:'Playfair Display',serif;">$2.00</span>
+      </div>
+    </div>
+    <div style="height:1px;background:rgba(247,240,228,0.07);margin-bottom:1.8rem;"></div>
+
+    <!-- Form — payment step -->
+    <div id="formStep">
+      <div style="margin-bottom:1.2rem;">
+        <label style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,240,228,0.45);display:block;margin-bottom:0.4rem;">Email Address</label>
+        <input id="emailInput" type="email" placeholder="you@example.com"
+          style="width:100%;background:rgba(247,240,228,0.05);border:1px solid rgba(247,240,228,0.12);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.9rem;padding:0.75rem 1rem;outline:none;transition:border-color 0.2s;border-radius:2px;box-sizing:border-box;"
+          onfocus="this.style.borderColor='rgba(232,113,42,0.5)'" onblur="this.style.borderColor='rgba(247,240,228,0.12)'">
+      </div>
+      <div style="margin-bottom:1.2rem;">
+        <label style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,240,228,0.45);display:block;margin-bottom:0.4rem;">Card Number</label>
+        <input id="cardNum" type="text" placeholder="1234 5678 9012 3456" maxlength="19"
+          oninput="formatCard(this)"
+          style="width:100%;background:rgba(247,240,228,0.05);border:1px solid rgba(247,240,228,0.12);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.9rem;padding:0.75rem 1rem;outline:none;transition:border-color 0.2s;border-radius:2px;box-sizing:border-box;"
+          onfocus="this.style.borderColor='rgba(232,113,42,0.5)'" onblur="this.style.borderColor='rgba(247,240,228,0.12)'">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+        <div>
+          <label style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,240,228,0.45);display:block;margin-bottom:0.4rem;">Expiry</label>
+          <input id="expiry" type="text" placeholder="MM / YY" maxlength="7"
+            oninput="formatExpiry(this)"
+            style="width:100%;background:rgba(247,240,228,0.05);border:1px solid rgba(247,240,228,0.12);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.9rem;padding:0.75rem 1rem;outline:none;transition:border-color 0.2s;border-radius:2px;box-sizing:border-box;"
+            onfocus="this.style.borderColor='rgba(232,113,42,0.5)'" onblur="this.style.borderColor='rgba(247,240,228,0.12)'">
+        </div>
+        <div>
+          <label style="font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,240,228,0.45);display:block;margin-bottom:0.4rem;">CVC</label>
+          <input id="cvc" type="text" placeholder="123" maxlength="4"
+            oninput="this.value=this.value.replace(/\D/g,'')"
+            style="width:100%;background:rgba(247,240,228,0.05);border:1px solid rgba(247,240,228,0.12);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:0.9rem;padding:0.75rem 1rem;outline:none;transition:border-color 0.2s;border-radius:2px;box-sizing:border-box;"
+            onfocus="this.style.borderColor='rgba(232,113,42,0.5)'" onblur="this.style.borderColor='rgba(247,240,228,0.12)'">
+        </div>
+      </div>
+      <div id="formError" style="display:none;font-size:0.78rem;color:#E05050;margin-bottom:1rem;padding:0.6rem 0.8rem;background:rgba(224,80,80,0.1);border:1px solid rgba(224,80,80,0.2);border-radius:2px;"></div>
+      <button id="payBtn" onclick="handlePayment()"
+        style="width:100%;background:var(--saffron);color:var(--cream);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:1rem;border-radius:2px;transition:background 0.2s;display:flex;align-items:center;justify-content:center;gap:0.5rem;">
+        <span id="payBtnText">Pay $2.00 & Download</span>
+        <span id="payBtnSpinner" style="display:none;">⏳</span>
+      </button>
+      <p style="font-size:0.7rem;color:rgba(247,240,228,0.2);text-align:center;margin-top:1rem;line-height:1.5;">
+        🔒 Payments powered by Stripe · Your card data is encrypted and never stored.
+      </p>
+    </div>
+
+    <!-- Success step (hidden initially) -->
+    <div id="successStep" style="display:none;text-align:center;padding:1rem 0;">
+      <div style="font-size:3rem;margin-bottom:1rem;">✅</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--cream);margin-bottom:0.5rem;">Payment Successful!</div>
+      <p style="font-size:0.85rem;color:rgba(247,240,228,0.5);margin-bottom:1.5rem;line-height:1.6;">Your guide is ready. Click below to download your Kolkata PDF.</p>
+      <button id="dlBtn" onclick="downloadPDF()"
+        style="background:var(--gold);color:var(--ink);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:0.85rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:0.9rem 2rem;border-radius:2px;width:100%;">
+        ⬇ Download Guide PDF
+      </button>
+      <p style="font-size:0.7rem;color:rgba(247,240,228,0.2);margin-top:1rem;">A receipt has been sent to your email.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const PDF_DATA = "JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNCAwIFIgL0Y0IDUgMCBSIC9GNSA2IDAgUiAvRjYgNyAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9CYXNlRm9udCAvU3ltYm9sIC9OYW1lIC9GNCAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjYgMCBvYmoKPDwKL0Jhc2VGb250IC9aYXBmRGluZ2JhdHMgL05hbWUgL0Y1IC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjYgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago4IDAgb2JqCjw8Ci9Db250ZW50cyAyMyAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAyMiAwIFIgL1Jlc291cmNlcyA8PAovRXh0R1N0YXRlIDw8Ci9nUkxzMCA8PAovY2EgLjM1Cj4+IC9nUkxzMSA8PAovY2EgLjQ1Cj4+IC9nUkxzMTAgPDwKL2NhIC4xCj4+IC9nUkxzMTEgPDwKL2NhIC4xNQo+PiAvZ1JMczEyIDw8Ci9jYSAxCj4+IC9nUkxzMTMgPDwKL2NhIC41Cj4+IAogIC9nUkxzMTQgPDwKL2NhIC40Cj4+IC9nUkxzMiA8PAovY2EgLjU1Cj4+IC9nUkxzMyA8PAovY2EgLjY1Cj4+IC9nUkxzNCA8PAovY2EgLjcKPj4gL2dSTHM1IDw8Ci9jYSAuMjIKPj4gL2dSTHM2IDw8Ci9jYSAuMjgKPj4gCiAgL2dSTHM3IDw8Ci9jYSAuMTgKPj4gL2dSTHM4IDw8Ci9jYSAuMTIKPj4gL2dSTHM5IDw8Ci9jYSAuMDYKPj4KPj4gL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0NvbnRlbnRzIDI0IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDIyIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iagoxMCAwIG9iago8PAovQ29udGVudHMgMjUgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMjIgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9Db250ZW50cyAyNiAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAyMiAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTIgMCBvYmoKPDwKL0NvbnRlbnRzIDI3IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDIyIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iagoxMyAwIG9iago8PAovQ29udGVudHMgMjggMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMjIgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjE0IDAgb2JqCjw8Ci9Db250ZW50cyAyOSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAyMiAwIFIgL1Jlc291cmNlcyA8PAovRXh0R1N0YXRlIDw8Ci9nUkxzMCA8PAovQ0EgMAo+Pgo+PiAvRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTUgMCBvYmoKPDwKL0NvbnRlbnRzIDMwIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDIyIDAgUiAvUmVzb3VyY2VzIDw8Ci9FeHRHU3RhdGUgPDwKL2dSTHMwIDw8Ci9DQSAwCj4+Cj4+IC9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iagoxNiAwIG9iago8PAovQ29udGVudHMgMzEgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMjIgMCBSIC9SZXNvdXJjZXMgPDwKL0V4dEdTdGF0ZSA8PAovZ1JMczAgPDwKL0NBIDAKPj4KPj4gL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjE3IDAgb2JqCjw8Ci9Db250ZW50cyAzMiAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCAyMiAwIFIgL1Jlc291cmNlcyA8PAovRm9udCAxIDAgUiAvUHJvY1NldCBbIC9QREYgL1RleHQgL0ltYWdlQiAvSW1hZ2VDIC9JbWFnZUkgXQo+PiAvUm90YXRlIDAgL1RyYW5zIDw8Cgo+PiAKICAvVHlwZSAvUGFnZQo+PgplbmRvYmoKMTggMCBvYmoKPDwKL0NvbnRlbnRzIDMzIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDIyIDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iagoxOSAwIG9iago8PAovQ29udGVudHMgMzQgMCBSIC9NZWRpYUJveCBbIDAgMCA1OTUuMjc1NiA4NDEuODg5OCBdIC9QYXJlbnQgMjIgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjIwIDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgMjIgMCBSIC9UeXBlIC9DYXRhbG9nCj4+CmVuZG9iagoyMSAwIG9iago8PAovQXV0aG9yIChDaXR5IG9mIEpveSBHdWlkZSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MDMwMzA5MTc1MyswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MDMwMzA5MTc1MyswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChLb2xrYXRhIFRyYXZlbCBHdWlkZSBmb3IgRm9yZWlnbiBWaXNpdG9ycykgL1RpdGxlIChLb2xrYXRhIFwyMDQgNC1EYXkgVHJhdmVsIEd1aWRlKSAvVHJhcHBlZCAvRmFsc2UKPj4KZW5kb2JqCjIyIDAgb2JqCjw8Ci9Db3VudCAxMiAvS2lkcyBbIDggMCBSIDkgMCBSIDEwIDAgUiAxMSAwIFIgMTIgMCBSIDEzIDAgUiAxNCAwIFIgMTUgMCBSIDE2IDAgUiAxNyAwIFIgCiAgMTggMCBSIDE5IDAgUiBdIC9UeXBlIC9QYWdlcwo+PgplbmRvYmoKMjMgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjYwOTkKPj4Kc3RyZWFtCkdhdG4sPyo+aWpFTHVYblk/NGtfJzE+TDxEdDZlJCxmUFRBI1AnLStKRDpSQWE3OktzN2BOWHRMQXVcJThDaCFGbHVnViwjITxPRERBTD8nWixnQnU1TCZVMipaK2MuYl5cTTc0V10rS2MvW0VqJF1iaUBodSk6VGpDYHBobzd0QSleTmswXGcxdE1jQi5BImIqbVwjOU84OD1wVEFHJG1XajEvZ2JjczpRLipwTzwtLTxMZFItTl8wbWlIdVFEcjcvVjhnRD9yMUxJN3NXbyU4NkZcKUkhOWpLSzcwQFZaLGtaIzYkZTFhbE0sbHU4ZyoxbStEbmFrOjAqMThrXC88cidBYTBWXCo+IWkwS1N1JU1FcT4qK1s+UVQmO3MhJ0pwQmBSRlpwLlNoLl4+cmpTYjk4XVdJU2Y8XXE7ZiV1Li0tWj5mJiw/SDovOjg7YDtjTltNJ083TjUkUGVoZEhmUWJZc3FVVXBacE1MI2JTPFhnJF0jZDVLQGcpWSRcQDIvL0pjOUJCdTw2SClWTVM5N0pdZF5FZjcyNG5VSlhobnBnZlwyVXNrSVxrXnJsUEpvU0c1JjQoPkBFNWE1QTlvU3JlOSNlcDowTChvO2xeY24rbm8jQjItdG9CKCpoJCw0ZyddWmA5JVNcTlAiKT9eTmojVWJJREI6Jk5eWWsicTBuZURDcVJtMjx0Y00iIlpdQl1jWlQzUFAnQzZiKVA8UGhMdVYlQ3RLIXJON0NyZTs7UUohN19ITylbYFoiJUdSRThjXk5PJ1djKU5FVUdYRUlCdXVMWjtKJTl0Y2NgbDVkdWtCSXA0WilNZiwuWy9HZE1iXFpdalAiTUYiOlowOitoL1AkQCQ3SCEsbyhbInQsOU9ZRT1QOT9ZTSVBL1dPJDNTNGQ2SWJARU9AaiEjLDZXdWdMNTxgZDU5KVcvcTE/KUttSXNDJE5UOVkiamJoQkApKWIhYVJrT2csLCdGXCc6WzUpJT5QLlshWUI6NWRKUSdbRykpOGRGcC5KYF5WRFVwRCNDXE47VlZhKDE+a05oWjlUQVAqRmJHPWZHJ1FrUWglWkJsUEE3VjdUVTZtOWNCaUo6XzZZISI4OG5yVVVUNEstakluTzxvV1s0WXJbU3JBXlVxUUxdYUpdPkNCWEEiJGVPcyxAajdiSzc7TCspREhNPzovSiV1ZS1dLT10LjdELTBfYTZgKHVuTytpSEcuLG5DLlQyLFckQ1EzLDF1MT0iJTpNY0ZSajJnIXExcDlURnAtJ25SajAmLnJBN1VJb2k0Zks2MUpjJi5HWmhXWlRcImk1ITonWERPdUEpbSMoLDFHT05kSD5gaz0mJyVxTkA2PW8/XDpaKWYhaVgpJ0MrZCwscFdlPTpfLGZVS0E7YnI0SF0tayQxUzA6cEpbOUkhJWllWTVmZDlcZixoJlZWa001NHBbMDcvO1IxYW9sNy9UcFlRSUdwJC9vN1VlJ2lKRENYa0hwXi9EUzkyVWZJKlMwalYoRkA5RSteNV0oZ1tOLEheS3VYcXAuRGh0Rj9eSCcvK0djS1VDPUU9T1NeMVBcallMWChUcWloSUozW1tCTF5RJzplYWQoLEZKX0VRRkZQNFA4VFQvSG9sUDNFcmRgdF8oX1cwQi5oWFR1RkxVPTFsOCpCcEdSImhsT10kVDVaKClrInEuVFc3VTI2XlFOLU4oQTNcR3BaXj1OVTBfdDArS0k7VS1ZJyVkLE9xbCZiN3I+YzxVci9NaHFZZjIkcUQlKVtxP200IV45Xz8vMmRbYjc6UHE1ckZebUstM2ZnaUpYYCthRTI9NjEzR0MtQkQyPDphbm87UGRQRTZEVTwlZGBub2cnQksjRHM/WjpgVTdNS0UyUlJOZE5xR0UsNC1JR1tMW1VqV2hEcFlMPj4yZ2IrW2N1LVFwZyN1NUM/SzRzSy9OMHRqO0NENEhNKW4tUGpJQjhDSllHWUdtOFZUXGYmIzosQzokQmlRbF0nO0NIYFloS1diRWI4V11xKVU/VU9GJiVTUykxRV10N1M/Pl4sJUVzWGA9KSdxSjxWPlhQW29PYnJGW05GXDZTUEBIUVg1a0plNjgtYlUvI0ovL1lVTlpdYVZWPE9mWylVPVg+aTI+VnQ6NnBFQiJ0STRoMFNqalE6XDddVGUva2ZUMVkiPjFUZDEsQDQ1Z08hUithPy4lPjxncTM4LlxFL2ciUCtKLyJrMGszVHBIdDsmLDQ+KktVYC4+NnRRajdNWEowSV4nVCxDUyhLXyU/NVlocCt0XENnRiZFWicldFguZTVIMVUwcUc7Ri1UbU8xRmwpWlZmLlJPPEc4ci8iMDJpW0NZa187ZT5kP1U7JSxBQ2srPm4hVFVCQE5OSCd0V1pCL1RkS0FSdD8wV1F1KkBFQFBSTjFITSYiY0tNKilJSS5OKUtwYF9sSzRdU0AmVnFXPyo+ajozZDgoWD8vOGlMcnExUEtebWNGLnRTZkhPTDZsLEdNQVRWZTVyKCI4SGMiQmRiWGgicFwkSipgWV9FbyRbO1U2OywwbDgzKjBpVVUiP1VVSlZuOWw2XF8rOFBuPiRjUSU/XV9iJmFGRnVsZ3FfWCdyJTpeQEdPLml1IitOUnJza2RnQlAvLG4yYSprRycxaCNVQWpaanM/dCdWYDhnVChmLUVXYzpQKDMrZWVWOmNlOUZdL3JES1VJZU9WRkklUUpsWVBsQm1MWSJJQlVqQ29JWFQwVUVZbVUkbUxUcz48M0ZeYj8jY2FhRURUQzxNY3JZTStPW2kwJEtYV0xeLG5cTU9ZNT8rYHRQaDVaYDBWKj9rM1Y7O3BYLEkzJFUsPFpRcz4qTVZOXUVUNVdUPVUzdEFlOFlTTUlsaGFOUDBSRmEtXyFXVnNia0YjIS4vLSlpI2NwOCEtcTooNzFvTzRhYjM9dF1yWGFdWTg4TyRQWlg7XSYzU2JIN2dGYkNtci1MQygsM21HMic3MXNYRkdhRCJsXlxVOyQkOFYla1liWG5kSi8jTiZAZS44TiVdUysmZystLkw9YG1cIWQ5LzRLTDAtKG9VUGwrSTFzMmkjMk9RWUgvazFlQEgrMjNYUjJLLDUtcmsnazg0Xlk5I0VnVUZCM0kqQVNLTmZTaG4lYF45YyIpTk81Rls7LS8oKk9wSksobUBVSCwva09bbFZwPjNELV5VYzVFTCVyP0kscTVxVj42VmtwTj5sUTkoc2JuWGVFSjlRLkUtOVVVLTZSQyQ7P3FjaS9dRWxpLl0rcVVGX0ZZQj08TU4yN0A/Q1smUzFjPyo2LShUZjZSY0s4Myc6blw1ZS1aUCZjMkhSSHAnLlkhWTIlQiskP05sY1VNcGJtUzBDM1V0N3JLZVs0NVxsJi5JWmtfUzBwJ3RxRzlpRytoRCw4RSNARE5Qbz1MOiQ0T01AOUQ+MDNfUy8jNEJQOCMxW2w0RCZYUV5LTFxVTlgqW21JP2pyQmFBbTBQY0FDOy1UOTpOJVNQbkJgVlQucFE7IU1yKWJfLD8+LitLKS5LPU9oMCtiR2t1JWdIR0Y+YytmMjM9JD91M1Y0KiZfMkg6Ik0pMVtWS0YpPlVcaERBaiZ1N2xcKi1GQiQ/WVVCVVZcRmhLIXFuYXRqRHJdaHUwLGUiRzdWOWhaazRJOTFdXGJXTjAtR1ZtXixGJHArK0stZV02LT1vdDVQcT9ZST8rMDshSlZMQVVHZ1RPWmkzS0onPWx1M0gwTXFKLTtjdTArcVlJZlQ/KmY4SnBoaD5HMUYyWyxcPTFLUFY8LmsvSGNrI01pTWFMXyhTKyghNVhXcjlgTnRyUDF0Jlw+QT86U3VdQmk4O0FjIz5TUV9qVDBlZ1EhK0osLCtJYkZGKE5FW29oaXFPPjZeKyVpRFU5VHRDLF5zaF05S15WaT9rbl41JjlaaXJJLlNELjI/W3BoR1FiTCIuSFpcVCxfVmREMDx1NSJmIypxajY7YmduPE5yJlRXMkVeYmEjRFZDIlRjN010SlVDRTBMUENwZ15NL0M9TyRRXGdgRVhMJWApVl1gVFcoSV9hbm0kXGBKKk9nQTk5JyQ5OFAhXDg6KztIWkhESzwsSjBZS2U/XzwjXVlDRkcsI2NaUmUlTDgmV28xb1ZJTkdwLFxZUzdUYGRYXGpZZ1lWMzBmai9uUSpAaSFkJXF1cEMiXTQwPyZicio7ajM+S1chP0olQ1FMamBYSUFAK0leQ0pjcEddS1BBODhZZ10oXixlU0NFSGVjdUM7YmpwJFxjXjdATk0tPGFaPCFyWDI1bS5XV19ccGJTKWxxaipQWC4jaFNnN0ohVzdcTENbKC5JdVNtOzxJMFJTRighZ0k9WFsnMDloaXBgVnJFJSM7a1VlUFNkXTFncW4pRSZPUUg5aUpbMzgrZ3M2ZUBlW0U7bktIaDpmIjIrZnNrYi1wSjhnKyZzJF9ITkdQKFdrPDNdLUM2cUUnR0MzWS5hKllNMVloZmdkKTlmZT5OYmEhcUVPQURMQzpTI2hwSjQ2dSZeVyR0XVw/MWUsPFlgVUdGXGhCRENccUJyTm1WOWhQP2dAWSNDSFQzYFtYUlVKYzFzVTVFLDlScW5EU1lYcTZbLm5lNCVEdTVSQDAoRUFSbldAXldgXVA5Z01GZnRoNCRMYV5gS3J1N0BoZTA8UFYsIytGWnQuay5AYVFhSCUxYC8sJzdGNi5MWT0janRvQVVwMVBeTyg4IWJbIitTXzoxRkteKytKSk1JLlA3TDEmUF1iNm0yODBcSWInY01mPSY8TywzcCVOQ3JBUlprSGZFLiliQkQ0W0NYOjw/WnFiZ2tsQCFDYiwsal4/JDtZWjYkbFIsQVRZJVFrb3AxdFw0YlljIzczSjw+NlVHWmMuNyIqVDYqM0Q9bXReZWFMJ3VpMCZwM1csQCpydFVaNCgqLkcrKzJITzEvdURNXipkYU1fPzJVZzkvV0NyYUxFL1okLG05dDEqbmE4JC5LOVp0Ym40MEM+WkV0LTxWLjdAQD9rWClZWi91O2lDLFd0KSFsZ1FZYlxodUgoKStpRCpPTzgzIyoqZDVvQ0FkIypbME9oTiltJUljQ0FIRyZtaVAkc1AwcWc/WCVZUHEuIzw4a0JoW082RT87W08zWmBSKzReOypNcDopL1NAXWpCIj50UWttZzJYQWk5PCUkSWwuLyhYR2E8VUJDT3U3a0FERGElKWA6ODkmdU5nYVhYa1FQZ1FsZGAxPlNuViJibkhAcEpjbnA4PkpETyM4dT5HIkRVQ2BuSlRRWy1QR2pXPUc5WiwpcHJjbmhpIWFgYiNTaj1aIjczMDI7WWg1YWlPOFZUTm8uO1RmYWpdMT1HRDU0WUpGUVctRlxANylJXG8zWkRJO0V1MiUzIkdzTStvZ0hnb09fKilXOW9LQyxIUXFGKE1kZERuXy9hNSNvbCFXWDw5Q000Y0NiajttUG5hQkBjZzlvbVhbck8pYlpAMnBEN1dhPyFYV2REJGZZQSlKISpTVkdzO11aLkIsOFsoI2BEL1FxNGVpYkczRERYWD89OiphVGdjOCNhJ0AoN1Zyb2hOKG1mLCpFNDJJbk0tMmtnKGNvN2lSO2dONTUsSSguX2BadV9tMjlYYy9ZQ1M7IlM2P0IkWTBGRlhhXDEicl0lXGwyXEtWR09IPjR1VnNgYzkjRWNxQmQyOVBGUHVTdXVpPmUvQkttbjh0ZFsxKjM7LGMrY1cwOHA1UGQ6THF1VDs8WjpvMjNpM2otUENUaD1KX2s2V1RodHVrcjtyUGY8YUtlJzZBSEJWc2NTWyVxaXFeW0hvdE1ERV1uVjZvdG1IUk9haVItKyU7RyVdYEQ1UTonLSdKKCFqSkJsXWUxQSpmJF4pMFszaFtCaEJDTVxlOl84aFlYJWdRTTxBVDQlLjAla1gmbDghKTEmTTZzYmMpXHM6QlwuZ2RNOTB1XzYnP1NzNFtdRGVFbT5ZZWpwJF5HbXI4Jy1KMm50TEwnMyYvJyRoJFtkQTdeXXI3dCkuVVtKUXAjRklPQkc7bFMhSkdFcmdJNUo/LzspZmVoWlU2WDhFMTZVSDdMVGVkNFkkQENfY3I6WyZiLXJhXXBHXUtQQTg4WWddKF4taEskN0hiPFgtKlZGa2smX0Q4IzRlPV9iUXBULGwiPF0vNildPygpQ3QiXGJBMVZcO1siNV5RM3BaSjREVipbN0FBVTNaYDc3NVRiODJeXTVlLzFhOEk5Rl1tOm1fLkIyWSJYMiZEQiU3ZUcmQD4maDUzLylCPUlcSWoxRVFvbUdVPHFeXnVjSkNLNkw9OD1TKEdYJjEnPl9tY0BlbXByZjltYE9JTkNVPjhGI0ctUHBCQkJZPTleSFBtXT48MG8sVTRRSWhTZXUkLkhkaz5lNSZkZ09uTyYiMDRdSWpjSTNjJT11YjdNJCsxIz06aG5jQmg+NFRCOjFzSERHJEpUZi9qQyE+KlRtXCFbdVNvY3FpOWlbQy9UbSxAVXJxIzFlRiVANG1mYV9LaTdUbkZSUGlENFJzTl0yRCs5TDlrRGgqYlYpMkJmbkgnV2U2XE0lXFY0bG5wZWdwcGNaY1wlPDI/cVFCZWtrLWhIVVZtKVY5NjZMKyZLbC8/ViFxOnFwRydhT0teXWtoYHJFSHMzKnVMJkVkT0ttMEhdZWNpWD9ncidHZWEkUktdSUQ3dTpqIStxImEsOm4zNTRHbCVPKXVJYGswSyReYTpFITlrME4yIT5QaU1uSkcubHAmPy1BIUN1JiMtL1h0QFdrXGMtSUomU2lTJSdOXEViJFowI2pAPVovIkk0XDFWSnA9Mz1VU2JeJGYzN3UmNURdRz9JXFtWJ2hbOj5da0Q9Ri1BPSo3LUhFYC48JHBGcEZsZFI5QzNSX0ZkR15JN2UhK2I7YypRIUsqUnRqQm1BWFVGLlpyaF5WTC8/T0BtXHQzPzlbRDpPSHJQQUBvUzImOjMxQmNSMHRIOCkmTzo/KUpFJiFoREUzWDRmWUVjaCZZI1tEc14hQlNsaGhjbVtFUzIvXVszW3JOJ0wkXUs2PFFGSmlCQUByZjFDLUtpaTRxNSxVNW07XWdhRnBGSnFYWmJcXT1HOVo3VldsW0htP2ZwZ1JKND0tWylETGhQXjxqU25xX2ZrNy5QWlksOGVJLEhPV1YiX2Y6ZGMoJTBWPnBzWldFQ24zVUJGdDZ0aU9BJ2JnOUJOcU8sJjo6QDckQzRdKjIjJ3VPM1pAKTtRcG4kSVB0OTNjIT87QVIyV2RTaDBaV2VBdCRBQzxSPFo0SigsaSRrWG1ePUkyYydJP2dzTUhkQGNjTypxTSwsMi4nOURdOS42RjUhSzI4XUdDczBiLE5IUWNqXzRwM0QhMEJUby4sTUpxVFlrMkpua2VIUmxdJTorcllaWktWYDpPRSQnXGhOY2pJVVI2bVVqcE0zL1tSZk9cZXA9PXUpOikqXjgwblMzXlEiMzBkWzpuUz5MPFQvWHVWV2tgSjMiaiwxRGdSa01FWzI8T0JebmUjXyQ6X0dodTlmdDcqYi5zQDVUIiJtTj9vVFdFUm4kPFI6ayxRYC9uKV1McG5KTkQoV1s6OUQpYi46NFdmIl84Zzc4IjVOQyMpXWJaOGlPU1pMRlZvIVFxNU4oPFdsQmxsKT4/TFpmaTJ0T2IoSStdWGNbKVkkPzQnaS46SWtlUjQwNHM2UW9CWWFsXSxsKElHWFZTIm0uJiddRTpyNyNkViJAL2BVJFxrVD9bLChyMEI/ZEMwYyddcUsjZWhyO0FiQmstYGZxbVA0R1tSNF5SWXImZiE4ZCdHS0cwW00/Om9vcSdUPnRPZjdlXC1FdCMuVC07cS9pZ0k/aDwkS24yZiRycSxDc3FbY2BdZm0wU1InUUJoO1o9Yk5ZJGJEYypvPWNxSUU7WkE5dURhYDlhL1xFXGRFYSlUMFQ0UixTQUJVIyxSQmwzS2Z1b10rP1E2dVZqXGE1RClURFZgJ18+cywwdSJSRXIwXkYrMDFJW0dBZWFpcDs5WVhNYFZhMFpvNExOSV5ET3JmUjhNMF03UFRDKSdfQDVbYlYpSktEU2FxKjk4JSw3LSkkMHNtMmtnI1pKQi89Tj1dODwva2ppXmRDWyxfOk9QPlldS1dhWWxCRDE+YmZLclZDRjgoMDQnZCY9XGU6TWFxZ0goXlUzc0FlbjBMJ0lHYHM2QyFNNkZLOUI5OG5NNCUnODMqSCEicVo8OT1pQWwvL29rUDlxOGptJDxQN3V1Om5YM0cnJyRuOS5iJlA/S21tak0rMkwkP2pQaTBjbWIwTTNHOiEjRTpIZ2tEK2JPYEkjbEppWzldWT05PVI9ZC9qRmUhM3BMblZ0Kl1jWl8uY0U1Ll5tYEBYY2FbXl4lXSxCXGZZY0JPQUhrXWtRLFU7aTtLSiwtW09rMUpVSTNzVTczQW9qPz8jImNfZT0rIVxEPmNoLWluS1oicCRAaVBncSYvdFpWL0EhXTdeVUUtKEAzX0lDLTE3KSskdT5wbUJvZFczOjpmWmA5VUZRJkpwU09gQygwKTZVL01bW15DTFxcMjYiXlpcO1gsRjZmLGU/NCsiTmY7Ry1ickA5K04rOCkvaXRzKWVFMi1yInBnWFtSRiRjU1RBOkU6Y0psO1Q4X009Wi5HTGAvckcvaT5FUCZZUHBBREVbdCknPW8nSVBwYlAocnNcLjctP25JOyJvLShgaVZuVDM0amomWlYvQSFgdF1LVFwwQWhNWDNHPjpfcXA1YUlnRW5CXCpaUVFiM3BKQURiKGwpT2M1Y1JPRSNSTyk1aFw/RUklai0rKChNW0kvWHVcM2FDcypxTzVSMEhNMT5vRExGc25maU1eM0h1MT5uWD1aTjw0QzdxM1BFL2dAa01mTTdaczVBKFE2WUZzKiNbb2YrbGFPZ0FHZTVRV01GMT9DQF5dW2EoQWtdXUJcJ05hZ2ghWSkvITw9RVY6K2JCNCRkQGBbYGdpR1hdVjosQDJuOCpFJzJYNE5cYzo6K2EqQ2tvSW1VR20+NGJHRT9maiM5IVEjImUrPjlZSVY2S2JUQyZePk1gQisva08nYjk/OSopS1QodEhqWVE4dEs8UDZJXGghPyxNTyVoJEtmRDphJ0dcbV5GJjtpZWlvQyJBX1lvI3JvO09nV0BYYSlnbV9AJEZvaihWSD50LWFrMmQlKXRtIzFRQkldPmtkMEkyJE5MWmlkZHEhSSMmSDlbY11gUGFGM1B0Tz9TLGRKPWc3XStHVjF0PTRhMDNTJWhQQT5YKEFGO2xvLWxAMV5hWkBMam5ca0lBby5zQUZabTotKEtxRU9dLzBEJy5RaSR1LCdnWiIlIVsoaidZKVAnR19WZicjLihlMj9PLmJWK1Z1JSwvQWRtU1pZLnFOXk5bPWtDYVAkQVctM3EyRG8iWEswOlJVK1lqXE8+Ny9eKTJgOVJbJGg3OFBvMXM3PllNZEUyLXNWSksqY15aPFs8UV51KypCWUovb2grPUEjaDNrPVQxTTg7X2BzXiJpTWJsPiZmLWxxSFRwJyctb3FkLFlTTCYsL1BJY1MtWFY+dUZDVW9XTiJHZi1cZSQ9P2BjInVZaC9LOEAkXEcjYTZTX1ROcT8xIS10U2FCVShubT9BS0RxR1lHZEwlXGE9WUZvMTBmLUIsZmk/N1Q2ZVY7J29QdT0kO01zNGxaRSpyLV0hSmhWQWkyMzBUPGQvPGo/ODRgYzVQNigyNDFbWDI4YXBfNzlWVXBxV3B1LThNXT8mZy00WkVeNFgqPChOZ0RYSTBZKlRfOzxDMERMNk9hMVpPbzFwOmMwbVJwYl4pcCYvQzpoS1EySidDPU5YSGYpWnI5cz9QaWx0bHVTMVZxcEJZa0sxKWgjcidgXzs3QmptLyRCVWY3VVZFMDBGVS88PyFgJ0laQUIwT3MyT1xvPSdmZWBhNVYqcXAiXi1DQGRHOlwrNj8yaUszMDljY1drQGJlX0hgSXFdQD0tTjg3LlQ/NmxwPiYjQy8ncjhTbUtuR1o2cyYqN1ouXWdaPmMxOj9aOmEzLERsWDNfPTg2bEdFbzZbcHBYQyM3LnJbViZdVm10QUE+MFlUUVdQayotbGQsSHRQSV9aLzFfJVtxIV1HITxtKyllcTJuUU50WVpvJFpTLjxsSjItLDtOaToyQipWJW9qdGYsbCU2Ozg5YWNbRG9YZj5NJEItW1ZkLFBbXTM8aVhcYihpcm0yUjwhRiZLcUNRNFVIX3ErIS1TbyYwRjJQW0U+WyJwdDFWZT0xTkEocjY/U1tmV0hEQjgpUCwzSWFQP0wmLiFBTilOcmNgUyNGMGI7c21VRjphP1Y6Z1U1cnBUb0RtUFJBLGYlQSFgXUdpcE5lY0JBTWhlZ1svbFQ2ME8/PSJWZ3FbbVgwWDslIyMyQykrL2NFPWxrIW5zUG9mViRtakxpaWwwOz0jUltLM19rVEw8ZVUoVEJdOXFWPDN0VjUhaSpkbGlLNyZOZihmMDdXR11MZ1hLOENsbSZMX1VuPXVAUE9LXDpENkhXWUVVY207K042Zytlc1lZVyNuXyNhXF8rb1hmUyk4YixZSWNtZUBbJnFrPHVzLjpBRSNUQ1dgX10/aXN1PGVtT3FDZDVsPjQ/NG5kQmBmcF1JLzdPcmpaVXFbbixBRkdVT0tSaSdKMTdjTGxvQU5BQXVGNCFnOTxsNmwqVyFcVU1WUDhnVj1FNSxjSzFQUzk4NWohZmBdYWpcLTpcalJCVnI5bmRAUWM5MEk7OE1IOWppZjUhbE8zP2M3RWplK2RlakNXbyslYS5gLDpAWWtTQ20yWEFycFRoPC9JLGZLUTFjY0VgZ3A3bFlbcVtbPyFBZDcxTVBjPWNwJU9BPG0/OzNAUk1bYmBCXmVFXylVVFM9USxDLThvbk9jPyo3KmFYLFRcPW1bVC1dZiduQyE2aU87N3EtKT1PZCEoPSVdOHJfN2lPSE1bMEcpSjouZEViO081QmEuTWBzYGRdQWZSRTIhWHNFbWVNRC1YQD9GRVMvP2hoKyNbYlhsMishVU5ORm9RVUhrQlorVEV1M1BlLVpERURtaSFEWllGNnInbUhFY05tc1BJJDc9USEycUY5XVZrZF1PbipfKkVHbnFiX0VNbFpdVy05aGNKbiosT0xoUyo0YmsobW1sKlFpQGI7JDNnVzdbM2w4ai9ZYFUvMz9ZZCFaN2E+YGpGY3NLXFgxMDpRMktHYmotPz0taGFQZWZIQyNuZEwvI0goKWFCOyNIMT5CbFk/LypTNCxBNEVGM242WW8qWUxMMTg9Sm0nRWNSTWZhaiFUSj5pIUElYFJTLCFPZVsmcjNGKmghZ1IuUD8sPWgpNTFRK1pINSpAOCFOTFpMYkVcT25mNFBJbTBXQVUxbUVxRWBVZlRDNVMvMmhPRT1rVmRPRzMjXywkJiFWbWFKbWRPUzIqZSFQXHFeWVY6TnBaJzAzIUcwNj08OzNSQnNkXyspX1k3cGJxJyZpb2hbWEsiMSE4c1JJSGBDOj5lP2RAMEMmaW83YFFmPnRSOjhuamRnO11AOSlgX0FvMzpXMFFmZ2pLT1lgWmhBQzJZbz9OPnRpLiwlbWdgPDNxXl5GZiUvZCwiTEJpMCItbGVHKTtWWSwlaSI+OWhpIVc7a2xgVSU1cjdsQUt0aWNlbU9yZmQ1b2FITGNfKT4sQTRFRjNsc2ZjKSVudCw4M0dAPGpOLWA0b1RQXXNWOnMjRFdBVTFtRWpYLWFBc15UZDJPOVxIakc3KV5LLihzQmMvJiomQ2EsZSFJPUZtOkVnalcxRGZZJHVnb1dlVWJXQSwkcFA4R2tGWjk/Rmg+SzpmclxvJFdoXyNqLiUwVz02KWBiPVxhUCFRNXIvLWJyKjNEJCEhPENKKVZWRT5GanIkRGQiREVlc1p0KERaITxdXUIsSCFPM2NpPS05LDY6dFxSS0Y3c0QoSExYYUN0a2Y6YEE4MjVjWmVgKUwrTHQyS0c1ZyFZJVBqM0AoOD9WRSYjY2c7XUEoLixfJ2khdT5SMSRhYVJsVlpANDU/bURSVDJLRXRVJUIjJSZYWVwzJis0KXAzUVlrZT86QytOQ0snaW4xW3RMQ14rbT40J0ZAUVZKJjsnPFU2KztOPyRSK2AiJjlMREpcZyU9dUtWMUNuY2xGOm4rOV5OVl9LU0tVM1hBI3FLTCJpc0NIcjA0TkBCKCk1alU2SlZkIzs0Kj9qWCwmOUpKOG1LYysmS1Yzci9GQFFWSiw2VCQ/VEs+S2UqP2pYPCYuQiwlaTxbOD1LT0I8QUZAUVZKLDZUJD9USz5LZSo/YzdCIk4oaCdpPFs5aEtWM3IvRkBRVkosNlQkP1RLPktlKj9qVmgiUGpaQW1LYylgK209cHRGQFFWSi1OcyUhRzcxUVpOWS1xW0wjOm0nUVR0V08zKlA8YyQnczRASnQ4Ri4qJSsiSjNGc2lFIl9fQSUqQFZRM0FDLGw3TC1sLV5UbjM7RTBIO1BaJU1dREZLJktQQkUyWy5FJ2IjailMLWwtXlVCOWtHOnEiUWAhZDtFRmxaKnRZIVA8K0JBbTRKNV8jUSYoTllaPCFqWjI2I0QuUyhKYFkiL15Zb2o2ayNcMks2TDIlTmwhS1lCPkdcOSFMK05aZFAoOl4nbDEoMmwmKWQ0KmgqNUZiaiRabU1IQlIuU1lWSkAiK18vU21PMy1bK1cldSxdQV9uZ3UpOVQ1NjtbYiNAdV8pUWkzOz80UXQ2QkgjMltmUnJgNjNyTUNtQzNMYCttZThAalg6MFs5blMlKiI+bUMlTlsnP2MwRz5ddCVgUD5TI050KmYhQSZmOlVIOUZOKSVJdWFvISxvdUJiPDgnL1paWiNbJVdjREotLClEaFwiWkYoKiQ3XD9eTGckSi10WCElNTpncjhUayk3ZlNBMSRbUDhOdCg6OWUmRlZlUShVUDA4cCg/PyNZRzhrI21GPFJhSyZKQVRpaTw7Z0A7NzgzNkM8Si4+IyZTJGIzNWJnbz9uV1hUKjI7UDJAazdVOUtXcClVQi9uMFphWltxOERQUG9AJGBIPzFnNV5BYy1NRTswOFNIIio2SGo4c1wpSmhDRFs2XlttUCdQLzM6LF45XXFCNVs5SWQucC9uIzYnQFlsK0kmQSxtKSNqYFtoMzJdXnBBZUVzUGheOjZoKCouW15qPUtLSEszIklCN0RLLkZCT3MxIiE7a1xUbi06c0FiSlQnOyJHJ3NRUjRzTy81dEgkXkV0Q1s9L1tJXGNbJVpsMChNOmQxTGxfVFxqQTklOjpFdCQ+LShwJ1VKZG8nST1HLnNvLiwtRkNbOkwrbUtKcDFtKjA1VnVRayg7UEVYNUhgKWVLW1UsL2UqMi8zNTEmYVpbcC1iWVcwUChMMDlHZzVeQWMoLVMmaz1qWSlONkhqNlo8XWpyRSctU186QiViUmdTVUBOanJHQG9uVjAuXEBKLSZGcllwMHJsKFgxQVwkSkBfJk89cVBicTlsMUdfaE08N1FwUXRCUy0nTDBELTckP1RhZSs0XktWay48bCYoKjBbI0pXS1Vja0dBYC9JQSRdYzM8ZyRgLmRcb1QjVkBcTT48PVszYlZkLlkkWVpnPUFTYUlqO2hMbUcoTlpPQ15gRWo5Jj0qT3EzbCpiPzomVzQnbk9dP2w6NUw0XjtIJiwkJzNhPD1gSTJVI11hX3QnOSdaZzdzUCxrajpRMExONlooKko+aVpsU1ZQLzA+Zk8kP2VIRV5YWmFrYCJjJk9IUT5eN0A5Mzs8TFAiPWxgR11zXjklMEdicj03OG8nKU4rS2prMCknVEhUKiMkZDFIUE1KZF9nYWJFcjw5TEZ1TFM+LiErRC08XFMrNC9CV0UqTk09Xy1Zc3A7I0tJMmRWUDljaD5MME0lQzooa0lrXmFBciEhRis+QSErMCNXL3AlbV9aJk1fQFw3L0xFJnEwcWAyXVdWUS9BbmItNTtUcicjcTIpXjEqciQlWmo/WDohPUolQlUlLzNhYSctWDFLTzRoW1puNUgwZjJvQWo4XGdAOTM7XExuWnNUYi08N2VmSiJoZS1OWGBvYTFGI1UjUDJWOiptSEwlQXNsLWtvNFhHODFzXDkmUXEtYmxVS1FhLF5jXCZzKm1ITCVrKlNaO0owJmBlQyFeXmE8RkNrYVJnbF5oXDspPkIzQ2M5P2cpPWgkJXJHdWszOypDTWkpWU9SYyw1VilpKCRgQGQ0RzMnS2Y3LiluQWRgQj5xVi5lMiEjaChuVzJpLjdtJEs5O3VZMCxzKElGQjIhI2goblcyaS43b1RFNzRUQFtTQVg7bHQxcGYjI3J0LCc4WU9bYjpxKyNOKFVPZG9KM2MoMGAjPSdRRmE0WjFiV1woT2tKTWAtSVJSXExmNVRoJ1FVakU2bS9IWTAlK1BlNidtTF90cCFwTGJXRkdpQ0YmNGo4OVVqRTZtNFRhbCo1ZTlILmgnJWxfI2MnTmJkUUlack1FbmFDK1BlMyZYcENnYiJPXUY3a20lOlNNRW5hQytQZTMmWHBDZ2IiT11GN2wmJWE7N2otVjJPS0prYjNzPHRwIXBLcGtsJiVhOzdqLVYyT0tKa2Izczx0cCFwUFMtXGptbiErY3JpNFVjU18tNFRhalEhcFBTLVxqbW4hK2NyaTRVY1NfLTRUYWwqNWU5SC5XNCdvSiJHMkI6aidBJS9JSkNKXjVwNiVxQE8+Q2NKUFxcTUNmZ2ZxNDk/QmMrTiNGY0AxV18xPikmYy4tJEJQXm0odClVNzNLSm1PUHBibDpdck5uIVo8JjEkcTI7VixFVWpxYUE8IXAqIS4hIUpJSVQpXDgrMU1qOkVuKSI+VVtCJSM3KiY3aigvMmFSQklHMyE6dU5KSUlIJVtNPSVDSXNELzAwLUNmZGdiJFJpK3FSQDxSKVI1bU9FYGJnLDA8IWotSHJqTjEoK0BVKWQ0KmhKXFhJbiM9VGNRLEVVanFhQTwhcCohLiEhSklGc2lfXXQ5JSZCSVpOMSlwPzUqZT1gXDVbazktWkIjUS9fQ01NdEstNjcoSHVrLGIhbmtbdWFycTxxUkxUYVg1Z1tGXjNzNmFOXytZc18zS3NPUig0akMoIj5ZSFsiKEIyNikuQ0JVUC1eWkcrQmlWYiJVKFAvWFVLdE1AJVs2QCUxMEIhJi4mLyJfXmwiP0U/ZVFnMTRSVGRlY0dwK0xZQiUmK0Irb2JDRCJYcjY+TGlMJmQmXSQqMjcjJjVrblZkJCsiIk84LjV1Wjg5MGNzJUM5RlNhT0RVMj1wMi41Y3JxS0FiYiUoJUA0JGJDZmNsTHBKM1tTSiNVQlYwNVU8blxmbCJBMSg0Zi8tQF1yM0NnQnQoRSZQLms0NWtZZSEtNW0iUiNtbXFPJjRoYGlKYURHS2pVX1xJOW5UL18mMl5aMSVZOUZBMEc9XlslYExgXStxUj9pYmJATkswZmZGXWFdWm40Jj9XQ0IhV3BjKDxlYHNhWVJnRi9KXUshPFtLbi1KKzsiNzckKyZoLExhNlVuTEhyNiMxKCtAVSlxblZCQDI9cFU1YSZoZFA1TDRcYVdfOWcraj9aTCs+R25bLDA8IWoyVSVtYStCLjErMmQkOWhYWycjTCZdamxlVyNdS3QrY21ObSFmN0twLFkhXFdAV1ZsRFAnYF45UXBsb3VAS1piW0w6NixKUXBtJyRATVQqUE50PSwjK0hWcm9KXSlAOThCX1FwbSxUX1omLXNhW0s8Y1UyMXBPdC9KVltVISM1WDNKbydfQVtNYS9cRTBNPDE0YDhvZWc4YyJsSG8nX0RcTWE0LidSMEZGWENiKWxZN2otU0UkKyZ0MCNsREpsPVUicTlUOiVCK3JjT0AhbXUmSEg1ZF04OStxVFBnWyhZbkUvOi5MNDFEIz9eX0hyLWNAS2xtam5zIWEhMyE6R0k0aiNcLDppMlUoIkpRQC0lIzcpVSs3Jy40T1tIS2wmUDEuQnJeYT0jLFVXTm04Xl1PZ1AoLzAyPVRnTVFNN2pbVUNiKyJBTyRJLmQiTD0oIjFXOkp1PTlPMm5ATHUnXSVZPSEtL0VJRUsuU1lQUSs6cEI3YCIlP1M+cWNvdDZrNzElYD9HbG0mUmwnUUBNJm5HMCFZcW0hWCxlPmlMaldsYU9EVGc9cDIuNWNycUtBRTdaQVpNRi9OUSRQUitVI19bVjxfUTVeIiwwPSE1K1Y6Y2FiUTdqbkw6NV0+UWtiWklASz9PbTZhVVlBI2k+PChUQ14kVD1gRl44UCdgRjFRa2JORW4yYDdpWk50KUdUc1p1YU0kNC9RJWFoUk4rSSMzW2FjaTBhaT1MZWpwR2duXTZhXkpAJjtXNk8qVWdqPWxrPV5iJjRsQnVVZmRpSyJHK0wrJjRpbDRKYURHS2pVX1xJOW5PPnE4QCZTdEdtKVA4IWY3V3Q2azcxJWVLUFMoaUhZYTlDKFgiPCVZNy9rUT8qPSJYJWZXRSY7VzZPMSlwQEhJO2w1Mk9RSSlbcW5lImgiVGksKVI0dFpPSk9qZ0lFc1AxNy9bS3NtWyVabDAoTTwmIitBRUc9bypELVAiT1whODFsIj5iN2ooTTw4Rm0rXzM8W2JFSk1gLUlSUlxMRixFUSNZNWlgS0paM1orXSNkXDdYOD88O1A4OTBjdCVDOWRdYU9EVTpbMFU7SVRzWUA1ZFhhWnA3aixaIVZibkg/Ny81bVdITl9jSjVlOUguO0pAJyFKTyQjZi0yJVY/SE5fYjNKVFFyPFxqSVRHJlAtc0tVajMqaydTLyolNWFrJV8+bktWTyNjKWVNZExRSy8nbkxJZjVlOTwqPm5LVk8jYyllTWRNNz1UTyRMOUQrQyxSTUc2ayFrIk9bZWBkTTc9VE8kTDlEK0MsUk1HNmshayJPXCQ5Rkg4XHU2UWZZSDg5WT84SE5fYi0iT1wkOUZIOFx1NlFmWUg4OVk/OEhOX2IzSlRRcjxcaklURyZQLipPVWpFNm0lZzRZPDVfX2NPX11rMEMiPlZNMCknND47K0hZT29hS1BxXCEuYlE6NV9fY09fXXQ4OiNcOC9fMSlwPzVNRWxuYCtOI0ZjVGE1MVIiRzFDMy5SYkluQk91RGssNS9pWjczS0ptT1BwYmw6XXJObiFaPCYxJHEyO1YsRVVqcWFBPCFwKiEuISFKSUlUKWRLS2F0TFYpWWk9VGgmP0tcOjtNQTlcNTQnUy1bUjVfX11NO3I9bF4pZDQqaEpcWEpFPHRXT0MjXDVtdDEpLDlKTEhwU2ErQD9hXm4tRVBhIj5VW0IlIzcqJjdqLFxvTzsuMihOOFZJMiZJXF80NXNMRT0mNGQwLXFcVD5VYTldZyYxKDQ0bT8vKVgjK0hZLWRXVCJJW1xxIScsJkNcRT0mNSNOXVY5OidFRj8nSUphXVpuNCY/V0IxKVtKaE49ckBnJF5jbzguNUYydEJtcSNUKFAoSi06LD9QKWMkO0htWkVuXUtlUjFVdE9SSk9rNig0ZzlQWys9ZCNNdVd1KUxUb0FTJkg5dE5Ib1hRY2RkLkJ0NVU8bTFmbVokY2VXc0E3b2FFW2ExKXBASElCXz1ONWY4KDssP1AoOC4xKj4mPVRqbT9MSG0scWE0Wi02PGEwMiNCL0czLytQUjcyZi0/QGsiYkgiYmAoVnVuS0cibzBkMytNYio8T3A5PWlxbSE8MTQiWzVwMGlNTSZjWDBdM2xyc0xgRDspVS4kMmg2QzozIjVaMlwwNyQ9bUg2UWZRTD1UbnImJUJVJW81W1ldIyJUamZSWnRwPUZNRWk8TjFEPUJKK1Y3NWpFWG1ZNls6TCpiTGMyV1JtX1VOJCJIanI/TGBFLiNNYTEvQyFfTGNgTzsmXTpPbFJRcCllUkpBT0p1JUJbMFU7SVRzWnVhOEopNHIlYWhSTitJIzNbYWNpMGFpPUxlanBHZ25dNmFeSkAmO1c2TypVZ2o9bGs9YFArSFYjKVIpb1BgOmRXI00pJEgrYzZRZUhOOTAhLSw4byc3cyJHLnRkZkhDZzIkUWwvRyFnLGlpOnBMQFs7QCdVPiZJQUUyVEZKNDEiTDhRc1RPXFlVZUAyUFMoNGc5UFskRjMpZ2JmREVsanNJIl9MdSVuIWIlXmgwTTtuLDg5MSM7I1hrXkZaW2I8SlUkWnQ9QiVcRGpQXnUqXDpnMi1bSkwoJ0xpOzkjdC1IcmJfK0hrTlRDcjdmLiJIcWdSS0JsJW05cGZMSTVbWVxyIXReOC5fR181JG43VCFQYmBZQzsuNi5NVGFaW3AtYmBZQzs7a05qOiwqNllxZignKGwnZ1d1PiNWZFI6RVouc0lGXF5uYjlDKjUyOi1SNzRfcVFsLzhsSm1ySlk3aUdGcExNJkpzZWtIRVtWREkoNGY5aEA/ckpIOF9HNnU4Xjs+ZEpTO0gmJ2JIMFpabmBVJkpVT2E9I1hmLzJZPTBUM0k4Z05aQE0ma3Jac2QhYzVrXm5bQ189YjwtaF5eSFpFO0pXKmVDKmciPHJWN2ZjbE1XSjNbIzsjVUMuPzVVPG0xZm5OWTcjXDwzNkhTIzxQPGJTVnFqLjhcKG1vXlYzOF07a2I4ZzJFOTczTTJnVGtsOydPRjplNGVxQDAsIW11YjJqJ0EjZU8kSFNYIkw9KCIxWSFUWjhrPj1MSzBXPVcjXDU7cS4+TC9iQmM5cVNKWTdpR0ZwTE0mSnNla0hFW1ZFdCg0ZjloQDkrcl04XyJzcTheOz5kSlM7SCYnYkgwWlpuYFUmSlVPYT0jWGYwTVo6LG4jNkM6YzI1WmpdaFpPLWlAJiUsdSw1Yy1gTWYtNjtuTCI4OXI4NWZaPjQ5QjQsSk1cTDI8JVMvQ2VLR0pxbVNVRSQ8Wk02VU1FbVV0K08pLW1qcTEuYTVUayonUTdXLzAnYVEnYk1hMTBfI1hqaSZTOEZXbk1hNC4nblpQQShnQnQnKitIUic5ZFFJWnIoNGdRTU9EWVkkcEJbUHNKVFFyPFxqW19eI2MoWi1kUUlaciplPy46K08pLW1qcSgnXiJPXDdrQmNfZ143M0tpIk9RSSpGO1p0TWchYmleLFppYmwkNzNMRDJPUjxaTjxzNnFsIWJpXiwxZHJQMyxFVj0pODY1ckIqPFBJSEpiMCVxRkBAPi4sN28uY1pEKzxLIWcwQjs0Mlc7KVhwQ2hNIkcxQzMvNENbcEJPdURrLDUvaVo3M0xEMk9SPFpOPHM2cWshYmleLDFkclAzLEVWJSE4NjVyQio8UElISmIwJXEkbTpZaiZdaDBeQSxxL2hNYTMiZSs5TW1bR1FdY1EhWj02R19dazMkJl1qR0lBMS5LcyplPWBUNV9eSkVpPU8qIiNcNT1iKSc0PjtMSHBTPE9QcGJsbi1FUEUjXDU9YiknND47TEhwUzxPUHBibG4tRVBRIVo8JjElIzcqJiwqOmFwYVJCSUcqIWcoJyFaPCYxJSM3KiYsKjphcGFSQklHLWl0OC1KSUk8IUwqRGA8JkJPPkhBL2trYy1pdDgtSl1NbyFdT3JZMDlWMGMjJSQqWi4sKjphcSNjXUpfJ1MycE5tPEJGWkBcOCNpMiRhOTo3aFJVPCheKi8zcS5mQTAmNGpNVCFua1t1YXJxPHFSTjJaYzVnW0ZeM3M2YU5NNCMua0xgQzo7blpVSllRciszX24lQzdSaVNQOjhbTUJGcTRxbjY5WzsiLnAiSlFALSUjNylVKzVAMissKTlqYitxUkIqNDIuJU0rS1ZnJT4hTzUtOmc6QDZBRWpoVC9IWFUrVE46T2YsUjVHJzNMI2heNzNJaTMjQ1Y0bis/O0NhLDA8IWotSHJqTjEoK0BVKWQ0KmhKXFhJbiM5WFI8S1ZwQCZUYlA2LUhXXks3MDhEZTxcXTxCVlI5IVBrIlRtKStbYzs0bF8qNStfJDNKbU5MYCwwOjtdNWdqQURzIk5sayU2NWM7Ry4nVFtNJkZwbjg9N0BZbCosJlxERXQmO1Y8YEs7KGRXUGdaYUc+NkwrQTZRaFBealciP0xDPEooTCY4YylsMyE5PFtAJ0JRVThUWTVrSTo5dUQhZUlUJTlVSjgoNVU4QTUzPFopLFE8P0hxZzxmUSkkYV0lLzg8LHFYRWVwIzUhZ3U5XC9HPDZNUCwmJVdQR2w2MyZmaCYkQzxKLk4mOGMpbDMhOTxbP25XKEkqMjcjJjVVXz0/TVxebSlrUmBPcXBHZ25dTVxeaztJOkJCSytQUjcqalVrJFlKakIjQUBPO3JxUCo3I01TLiNKQGFXWmI6Uz5AMiw2KUFdYignSzQ5UUltPmxZbVkuRkpdT05FLXM2Wz4uPjFqMCNVQ2RRNVU4QTUzPFopLFE7cDBtZzxkdV0jUidrOz82QmU+Nyo/P3M6XlVXcy8tOTc2MlR1ZEZhP0orPi9IVkA6YCpTP2VbTTt1aCxFU0ZINWliYUZjNSh1bCRqO2BXNzNGVE4iPHRyTmF1N0osNzNHT2RbUHFDblpFNkJvbGspY2A1VGsqJ1E3VzAzUF5dT2UsKjg8NyFnMk9iQixiSSksKjhkInIrY25jW1IrYlQiSG5aY09GO2VMLjBiPyIhXkg/YyY0ZURgSmFER0tqVV9cSTluUzxHJjJeWjElWTlGQVFqLGV1RWVuRjsmST4zRUIlXEFpUy9oWm5qPUtJKkxmUmBUJTBXQzdYVUt0TT9tIi8yIjxyV0xFajVscShFYTpfUjBnNGQmO1ZVMCo9ZFg2W0gwaCImOGMqLWgxXSMlI1VDMy8mMzVFVyg0a05KIkhxanFjLUM4NjckO25dRDQlJE4xKCtAVSlkNCpoSlxYSiUkTnFaL0JcPVNrPl8jKFtbS24ta0xIbSxxYTRaMk1bS3BGLyc3Mjs0ZmlHJmJhM1VfYXIxNk1ESVNlISsmNSNLXDxKKlBXb2ZvRVJuWEQjWXMvOE9JI19bPjs2YFdLcVgqSVhfcy9udUUrJyxCP1FXOiVTK0kjM1s8SnMrX290UlYsb3VDKDRzKWpUQSZdaUhMZWxpM15YakM4NyYkMi4qPVJlVlw7Q3FzRCdaLXFUIk10TF9RclgqTVEwTmoyVi00IVdvbmc/dEpTWmpEZid1QmA8SVxiW3FWUEpVKDRmOWhAOStyXWFuPkc6KCVaSnNycUJIbjczR08kZlA7KT9bUithTTVJaltDNWlgSi4+NkwraXJwI0EnV1MmLiFKT2pnQlpPSl1pPkEhK1FZRnFUVkdTYXQkVEBobkw1ZTlILmgnLnBqIk9caCZCY19nXitIWV50OEAmU3QiK2JRUDVlOUguaCc4I1kjYylfS2RNcj0mTUVtVXQrTyktbVY/aXVDIk9cN2tCbzUwRTZRalZ1T0VNYi5YcENoTSJPXDdrQm81MEU2UWpWdU9KVztaR20pUDghYm1OV1JSODRSLEVSP3NPS0prYkhOX2I7IXBQUy1caklVcixFVCY2VWpFNm0qPFBKXzVlOTwqaCc4IzErSFdIK1VqMyprKiEwaTM1YWslX2JwLz1JI2MpX0tkTXI9Jk1FbVV0K08pLW1GcylrSSI+VyhAJlJJSm8hc2g8aWpxPCJEMTRWV0U3aihdRGpwclJHQmp1b14hWjwmMSRxMjtWLEVVanFhQTwjZio8UElISlRPPSdoJzgkTCZCSVpOMSlwPzUqZUI3UEpJRnNpX110OSUmQklaTjEpcD81KmU9X2crTiNGY2k9TygsIj5VcXUpJzQ/ZiIrXmtMK04jRmNpPU8oLCI+VXF1KSc0Pjs3M0tKbU9QcGJsOl1yTm4hWjwmMU4hIlY+NzNLSm1PUHBibDpdck5uIVo8JjEkcTI7VixFVWpxYUE8IXAqIS4hIUpJSVQpYXNAPSgrJWFcQGI5Lj9nYUgpMGAjKGAjXitjcjdiViZUUCYsclVSJS9PUnEoJmokND9HLzZpcCYzOE1VLmU8MDhsYzZtcStIUmQzTHAvWlQhZzJPcGs3RUdNPj8xY1VCTD07ZitWPDkySFwiSEMmMXEpaDY3RTNzcDZnWFEvKnNcWyZCSSZiUTdXMCtxU1pddTVkaEQyYjlOKV1KM2AwbD1xMj0hOmVKVSs+U19tVGI5N0VnbVNQbE5WVV9QSCE9Mig0PXJAZyReY3FOMCNYZjBNWjosbiNfQE1aNCg0aF5uK1Y3NjVFQWg3JmVXcS8qNWRbNlBHVDE4ITpbRidtNWtZZSEtNW0iUiNtbXFPJjRoV2ZKYURHS2pVX1xJOW5UL18mMl5aMSVZOUZBUWosZXVFZW5GOyZJPjNFQiMsW1EmZl50OGo9S0kqTGZSYFQlMFdDN1hVS3RNP20iLzIiPHJXTEVqUSsqO0AnVUImSTlub0AyPUFZcCohViIoNGYvLWlhJUktW007dWgsRU5PaDVpYExNPXAuL0BLVUZzIWZiazlOODkwY3MlNVVzZkFjW0hyNlMkJXQmRC41N0pPJjktL1ImP0UuPjFqLiNjJVRZNVU8blxmbk5ZNiNcPDM2SFMjPFA8aUVcUUpXcURjQTAydCxQIUw0VE8+JzwzSlgjNCxhQTEjWSVZOjskMWFpWTM1bmNvWCY7XHNCMVAlZ1A6YFBdTiFoZz1GLzZOKlJQIV5AVFNFMV5sZDskaVMrOnJDJ0FOMGVvcWQ7JmdMYEUuI01hL1xFME08MTRZWDA6QCNtYiZgQzxJQkQ5UlVCUjczTD1sWGxVLWM4TytEPUxtQlVvVGJQP3A9VGhXYzZRaFFJVU1SaCE9VGdNUU03altVQ2IpbFk3aicpWUpdSyE8W0txT2EjVyRhKFpTTlImT2xSUXIpZVElV2JRN2puTDo2LEpSIy02I0RcMyxYTnQ9K2QrOnEuOVF0Om44OShrSjhTKy5IKWcmRD1wMkArdFlEKnM0SStLS2RpO1otIjFCKU5uLG0hampNPjZJOEFLTllfaFV1XlJGQlspVWNxSHAjQig0Zi8tZ1ktSFVhTDRFTkdtKHVpUDsiTmQtWV1uVStJIzNbQVcmZlVUYWU/MF5JayFvY2RIRWA1Yy1gTWYtNjtuIl9uZDU1WTslWU9bRWluPTlMcj5LTllQY1VfSlNMLGU2RnVMMDpiZUFFb0IzP2tMSmc2PklUKzs0STU7QzohciZnMiU/LFYlQDdsLCo3dWRjZFpTKlNfRUZbVyZAaV8xQS1LUi9IWFUrQkojOTE4ZWhLN050PSthLyNRNkUmNGRESVxcbnUvbSxUX1omLXNhW0s7cCUqMXBPdC9KVltTYycqcHU5YEJpI3UmNSIraU1GQVlhMyE6R0k9akEwJVhnWTs0IW11YSdMLW0pZiYsJCdVYTxCb1gjX1ooXVpZQydYLyRyX2NKTyZxJltWUVBzZTBqcm4iTD4vVj1ycjZaJDNWUS5CXD1SQDhnMkVZNzNKRWYiPHRyTmF1N0pENzNHTyRmUDspP1tSK2JUIkIkXVxMYEUuI01hL1xFMFdQdD9Qai9nOSxrajpRMFdQdD85UlVCUjczTD1sWGBZYkoicEVAOiFiaUYkMWElbGwmUDJMIVVdSCQnTyRLLiYrOlNVUD1UbS84IWJpXiwxZHJQMyw3c1spSywlKlQmVyQ/M19UcVdWVWFaQFoqZUMhPFo6WV03KUhuIiJKVlxgWTx0UyFwI2MnSGBkTS42aExIcTp1K0FFRz1vKkQtUCJPXCE4MWwiPmI3ai4xYStDLFJNcEJbUVYiT1wkOTFsIj5iN2ooTTw4Rm0rXzM8W2JGSlRRWjRcam1uQTVUaWM1OEZtK18zPFtiRUpNYC1JUlJcSnAmUDJMIVVjQVMrJ1MvKXI1YWsxY202RGNyI1w4L18xK1dKRTVUbXJnT1BwZW0hITQjWkpJSUglInFca1sjXDgvXzEtPlgmTUVuYUMrUGUzJlhwQ2diIk9dRjdsJiVhOzdqLVYyT0tKa2Izczx0cCFwS3BrKTJeXDY3aixcbU9KKXFqMyFAWW0hcFBTLVxqbW1cK2NyQidBMmpdSTQ5P0IqIVo/a1xMLjxCV2U3RCh0Ol1xdDxCbSw1JCtAP2Febi1CMElRPEIpMWQqVHIpI1huJDNdbyMoMDdqLFxtT0opclUzczx0cCFwUFMtXGptbiErY3JCJ0Eyal1JNDk/QjlKTlAwYjs4VkBdPjBXJytMPCpIakosSzdMR2w2VVZPLT8/ITclM0UkUDoiPDBMV0E6ay9xOS0xYTBOI3Q8S2NGbCEmVkVXU182KGpHQGlxJy9wXSYqWkVKKDlCbDFHLS5tLlpMNSNRKC1La0lSIW1YLlRrL0ddM1E7bkpqPlVvOmJtcnVCWVM9L01SVTMmOjEpQFgiMFo6T2EiW2ZrSC8+Njhnak9TaDVwWzsuT1UxJWBVO2hhWGZmQidTRUZgVWdhWWBuTXNrQVNaXTxjOj0nX1xdcjI7J2RgPDxWMVVZbSJDM2FIMV9iXzpRSz9xdG9nVmxBWDhMcV5yMXIsX183YjordGhzNloqUSFNMEFVUjtLKT4qcVk4K3NRIVNka2NkN0NvUjNCXVY2dUNDVEU0YDxoSC1uZSxOV0wuRjciQ0s0TyJMMlRoOEleOFJwOEdOXnJVbWZRaVpQQFlvZjBQN2RfN2VTY3VTYHNzPiFKPCZvM1lzOjsnYGZwMlA0YiZKbkFkU3RlM3QldS50VTBYPj5JPlhOLDIuXlEzUywvcTdcaltmJlU4LzlWSD0zbDhlYHI6QEdfXUdOPytcWEomckVeP2ZdUmBjJ2kjNldebiVFdFBqZC1SMmBTP1M3cSVWQF08K05MJCwnNDhbRkZSY0FoJylCTV5BclEpLGYjaT1ISE5ZXiZGZm06cS1SRSYpSG85PS9Nb2RbJ25UOFxgZ05baDVGSm8qUStjRDVfS0V1RiFuUCVBdCNWX2s3Yj8tRjo3Nm1BYyNWYG4kW0JeWEQvKm1oamFraENgI2MmNjBaQyxQWT1xS0QxSElhVUFOTTY+PEw4VUk5TlVzbSEzIj42SD1Mcj1EaFBga0k1KmcnIS9bYVZWX2A7J2x1MXN0VDhabVFMUjFzM1VLa2RnQlJTQ01ebz5rb1ZPVEJyOWlZKmFzaENML0xtKFcndSVKWFAsZWQlN1lsLDZEVCZiXFQ+OGBoYDNwYWJzcEAhXS4kZk9CQjAnUzoqR2IvY0lrJWpZcXQ+WkdpSFFcRzVcRS5uIlloSl1tNzQrcWg0c0JkcCxSVSdDYTZiViEpK1tfcy87WSQvQy05WDJpLlU4c1MvLFpedD9aWiE8TydWMWwiLmg2b2BAZTglYzZkSldCPFlSMF8tT2wzKkYtSisiVl1YRzcmbyNbYFVoSmlTU0JbZGFscCRwUE0qNEBDLjU7ZyJjSkdcSFkwbEJTKDpnNmo/NjouU1VXXiY4LTwicE9Zbk4rI2kzLyclQEZzRlVEIk1BVSJrY1NOOy9fR0QsJy4/ZyRxT0MiXmpEa2lAS3VJUDo7PGosaz44al49RGhFKFkwOl9xV2whV0syXT9WR2tCbD83blAuMD9VZy8/LiM9WDd0JlNtVkQ9WWlMSUBCLUhSYSVzNVQ+K3Q5UlUqUDNnTjM9WDJPcnMqTClDVzAnUEMrOF9ZNWphWS85SWUnLjt0SjlQNk0zT1Eha1M1YW49OyYpUi9oUDY8LkU+Sj5ZK1lIViFrL0wkQWxKbF1bSVkkQD1XPyQzIzNsKU1nblsobFI/VltaJjQ7NydcQF1yLC8mUzc4RVRHK0hjQks7cjhsR28yODxvPENAaWdSTTNlaHFSO0RNLjJYW3BEUzxybz9GaChJZi8sJTQyV2YrOE4lYGE8Y1IzbVxCRmspJUdORDBoNExvU2EhbSxhKD5yIiEoVkEuOnE2XWpwOFxiMyVKYVhGYElpM1NfX0BlNSJwT1ItW0w3W1pTUFtqakZjQi0sMHUpK0o3bjxmOSkwP2FCWU4rbjduN3BUbHVDKUhkb2YnTC1tUjRPa1FXY2Ezcic3UC4mMXBtOVM4TTZzYlsiME9mVWwscFdfJTF1NUhLMXQvRCxeWElGJG5qMy8mW1hGT3FJZkxzRlQtaGJoTHFLZCNeWzYoUCM0PmJybz1BRTkyIk1XXlwsRj5mWCtcKzw2ODwoJFwqJEJQYk1VV1JOUmFkZXFuIlxfUiJ0SWUtQGdNS19rQmI9ZHElQDxFXWBxNmRyL2VbdVUmOFQ8QC02Oj9WKzFIOFplQVtIUVVKZzJXOC1OYl4qLiZpO2x1bT9zIitcaldJRENjWT5jTHFaI0NDcl1DRi82PlFUcmdjdVlKJiRYT0s1LjtGaGk/PEgyXXVPLG5iaUtUZF0iVCwxWSZtdDlPY05UTTZwb20zaE8zN2g9bEohJzBpVmptNlAzWVxnXHFrNmRyL2VrTC5CLW9CUGtnRyVpSEhSQFEiXEFKTy9tTF5XSEYsOC4+aVI4U0NaMTVcSURjJ2JEZjo5dXNJZlFDb2c4IXEiUjg5QVElS3VAay9GUz4sYk9jYTNTQl9XNVlmaShPIms6bmBpb2pMV0ksLWc7Yy9MPiRYOydaNE1Ba2xrNkBrQXFyck5AVllvNmtcQVIuSF0yNj02RE1mIjgrbU1GRUUtTjY7czNraS1RN2whdCJTSS9ja0JVJjhdJ2YkTD4jQF9KMiZkK1ZUcUdHTUFVaDIjQ05WWylNWTtiVFIxMzQxazJnWVRKTVMoOldwRz1PVV09cm03Si8rWEpzP1BVZ3VoKWoiQ1ovVCxvbEUuMl1AO1xPUEZCPyVPQ1plPGMsb2JPJlE8NydpZGFLTSouJT09MT8yZk8iPFA7PC5vUiInW1pjK1Z0WF1GSj1JPS1jR1ZUWmNlNyltaDwnMnJKMkpRRS4/MmBKaSYxQnNLOitGLjw1X0lANWYnXTZjMDczWSE0bXInW2s2RSpATVdDIW5kM0NwWlxnRitZLV4tTC9MR0BwbSdLWi5JPkdTYW1mMEdRWz1KIWRvXTYhNiNhXFtBTiVbQlpWYWs6cmZILjZUTUUsVWktcCk6LT4wV15JSFJuIWVyP2NRNSFlUGhMa21VOWYmVVJpME8hSVtEZSw5MTNkKS5jLEoxVmYhLTc3Om47UkpSRGRUTyNfZCFjcF1bKFstWmtNYCt0OVVeVk0qb1U0Zk0qQ0MsU00zTW5nNiY+RFZjKi46LlwxWW4uR2FUNF0/NylrQHU4LzhPOCg8UEFkTXAxSGY4MUljTj9eN2Q9WmtTIkRmZGRbQVJYOU5fPVZYbV5SUSlMPkhdWT1zOyY3OT02SUhaTUZTPi5SbUBxZjRaNmxZRj4zTFJFP3ErNV0iXzFDOipKLEorTUYmdTtQLyZQXE0/OjAzPzwkLDc3Vk8kTj44PF5CNCheQkwiLzAmNEZEYjk5YV0mRldhYyo4bV1lRCVHZCU3ZUpCKydsIzAraW9XWC5cTWRUSHUwcTkiZVZtKD45T15RRDc3PWlsKlRKVyMmdWlkamNtXjxJYmkjUEgqN0M5OSw9JDw9K09OJi9CT1goNSxfRlUtKypCOFRUdVxbRUZkSV0yZD41XUEnOzcvLCtYcyRFXzBaVGFCLGBhZUw8Wl9DN3JJYV87JEwrTl9kPitIJTE/NXVBMmZMJCF1LTAsVENAME8sPUpITUApai9jUEhlUT43JSdvRjgiRnJTdW5sZSsha0MtdWhAXGZMb1JxSHRNMic8RVkrTzpzVlBfbi1XMWVGL1tzLlwvLSZoUkcvdWRLdFgoKVEnclomXmk7IksjKEYnYmtOa1pxM0g0MDZRbCJxbW1kYCFBXEptPE1IcXFCJGMmSzkiWnVeTklYMDJ1U1xydFxwbyM9KjZbMFEhZ29NRnAyYFMsT2o0KlRGa0M5LWFTYUBRazVyNlFfPFhWQzU1cmFdUD1dSG9iLEVNU0JIcSdObCU7SlRKYFFQJUA6Zz9acCg0T1IscSstZWxdT0BYYGVEXnBbKGpNVFtdXE1SMC1PN2whNHJoYF8xLkJza11EWilyQ1dDWjJGLiUyUWg/KiEhMGorZilNQVRpOlhpPlRBMT5dVzdbVEM3RCloV0dBRj4lPi9yUShRa11KajxMZElvQDRqWEpBJWBNRkEsMmdzTVdfcClLTWpUYlFqSlZIYE1uPGxrSlMjW1lQNiRVYE0vXjg6PWE1QXM+aFBGLCtMWlA3PiFOakZbOGhXTl1gUzxJKUtMJVhOYUJHLTAvXCpqTEMsKCFgXVtMa3JNKTA3Vl5PdTV0IjstSFIjTFNELCFrVmYhOm50S1xVWEJWR09UZzRRSDJdO0JMS19WO0w+X10/ZjM/YydFJiVuX1Q3SGZ0NFMuWkcjRzJEKyFcW110MmgxSkVKKjEiI1I4XGAkVidKNlZNPEAsQEQ3bFU2aV0/al47RkhhUlMvS0V0JFhaOVZqaDp1YCE5ZHE5N0o8RExHRy1tYGRyUkomMkYvPj9fIilVLF9bYlg/NkQ4JUxpckFjNVtzI09wai5zPChHLGYxQCxRbkIoKlpdSXAzT2s7W3FWPXM3VDczW2lFYlM5MjAtZSo3YzNSIWAxMls+Mi1fa3JbTlhkW1BsU1AnYE5POzpwYTY6TWJGMi9wTFVuaiN0OVpQNC9lOEJkTjY5J3RfMjIqaUdSUjcxbVRwPi5URi5BRWVkMWFgcEJBbmBcMi9yRlBbNCY4XWVGNjNYRis8LEUvVD4tNT5QNiVjcVpdcSU6NnQvcWgtbV41X2VIQ2A5QjIyO1w8Q2EtPFhZJCI6WkgwS1tNKWUibTtJVlhDaD42bT0kUzY9cl1hMi9mJlgpLjQzPyFLODJlKjhwRj9BJklYZUFPcSNLYDcoZClvSTtHRUJnbSdpRWBgO08+bnJdZktjMz0nbyNnXUJQUzBRPidvP1xTIyc1MCRicnFoNmUjSm9xIisiUSpUOyM9SyplJk5TISEsOWBYJjRrM2FxcGdPYVZINENJJC9ZJEBFSDdyPUFeNV9XL01tIllBIVlvTC1rIm1zXDFhcWBbPFtiPlYqbEY5ME9RWS8sbS9wWS0/YVhIQVYxMSoyO0s9UGAmWmNtZlxKNGkvNU46JE9JakJARihtLjxPY05QMyorTiw0RGZKKFtsQDJjW1JQOERgN0ItPCFJOjxeZ1pZY3RVJ3FsP1RYPFxsYkw6PGItI3E+NSxTZ2xhRD1LUz5GbEQwWyM6NUlELUBtZkFoXW5CW1JdcDgwaGwvWCwzcSpncmotPkI+VFBnJT1pNCdQISs8SS08IVA1IV8nVFRVIl8+bmtoXyRdLTBAPzZBMkZdTzhfLil0WilrdFNJP24+SClqYy06SUdTTihfYkY/bV1SPUgrTTZ0PXI2cnJKLF9ZQVguYi9xQFw4Q2ZWYzxiV3VyNEJwOjpJb3JnN0RlcltjU2tlX0Y9cG0qIy9CNTVVSz1DJFE4VGkkKGBNUz5sN083O0tWWTRJLGQ/OFcjJnJBSFMoPlU6Mz5RO3BTPFYuUGNjSzYjWWFkT08hLFY6PFM2ZE9HcD5HaS0hW3FqKi5STVg9KjlWNiMmUllCNiJPZEo9SittQkkuTGQybGI/JmokdENvKG09X3Qsby0nOGMrX1E0ZzV1ZEZsImAnRyIhUkduIllLVnRrLzVsUC9PTEAnYyhtM0tdW1hERyYlMzxEPVsicD9XTC5TciRNQFhBYlk3Y2JbJ3FNNCpALCRDNCcuWGFkZisvUHEjMkBwPEpjYyglRzFcdG5rblpycCE7KTNPLUdWTTI2VjVuUEJqUzY9Ol1yXDhEZi4scDRqXiw4SSpQJUk9J10yZDdcR0lRJSZqSSpFIU0qT1EoW2hdViU/aTdmNlpdTGJUNnQ0R0s9cGgvUy4iWGpVWlI3SDxcWDhHRTZrUHBXUnRGLFQ/YCZwUCU2XEBdXjQkTzJHPTFOUCJLQ1EkJyxVNjI0Kz9SZzBCNzMkcWI0LDNWYjtnaFxbaS46ZysoZG4vS3IjWVQjTy5gVmU3aj9kc2U4a2cucU9BYFQxZVJnSEcpJCldbjs4bk9Ub2xvPjZfRSkhQHFTT3QqYjlYJjBHUS1QTD83amw0bkxHbC5KNF45O2IkQGREK3U5YVkzWDhFUVkiZTBSMmE2aWluYzlFUWdAcldXSUo0dE0/Z2RmXTQsP1MxU2UrJ1pFJGxgcmc3XkU4ZylZK0U9Xld0ZFxVO0B1SVZmPVEyYChMKWIvS2ldT19XXVJtOmJCbmwtLiYmX2xJPDFMX15QUFteT0ktSj9CQV8nTWhHIms4WiwmbV9PZzRScElob1ljREc0NXUvUjNDXjAubWxbVURGWFVRMCstbkBcbUNuOEMvPlA5cCZIL1QtXXJZSSw+dGpIUDMvYCRWPV0pZEZnVSc+QHBqYE5GJVxVZnEtYD1LKzYnTHFSYTRVbmFRJzpLQi5IcCVwTzkyUlNwZWxhKF4uJGtzZD5JTUpVVE86JklKYkRcJiFnOFojS2tiL0RXV0ZSKCMwYztgaG0xQlNUMCtEXDhHTW5kcTooR2t1WT8jKXFGczFJIW9VLlVhTUAwOGJENzNkOjEma1VaJj9CQFYvU0hWYFNtLDEzV1FnWEdYVUpNNT42ZGAjW1tyKUgsam9ubk5idXJJXU9vOEs8VVphPGAob3NMLzZgTlsmNiRJVTJDaTBdTkhhPypSbilGJC02KSoyZDY9UkRSXShQS11rNTlnZkQiOT8+bC8la18jby4lSyg4YkJlOWpYM1c+IlUrcTFsMkEmUjsncy0pVjNJamREVl11W2cuYlhrI3IsKkpZbFpPYz1NdGdCNFs4Q0E0LScmYVUvWWtxXEdLY1RVV1R1KG5tMEY9SzJYaVZPUDRALyRfKiwyIjxKUGhdPSZTWEkyQ2FbampGY0dGbFxIbG49akBZazNeYTJiVkYzOFRvJTJQYGctTChKWyhyOSRVL1haTlkkZFNBPXBvMFw9VCQ7OGgmX2pyaSYtUW1qOkQ7KzUtVF40JkA7WHBjJjMuN2UlLzRjT0gpUi91NDstLFovMSFNblxOTTc3TzwmdV9wSm8sZD1iJEsrJ0ZzJ2QjUG1GUDo+QmlgdD09KTo2QEEsQ2hyQUV1RDlLI2UsS2koXzQ9NlRXPUo7SWYxRWlqVk00L1RaSzEwLGteVj8jaDc1UXNQJGg/cSo/UWRGVDJOSDZsXWxGbW1rRGxCPj5OcU5aR1g2aDxBXWsiMHUyXW05NFxWKUQqVWZeJmNFZ2o/Q2hMT0lwaEhLVyNCOi5uNXU3NCQuNFQlQCtGOSR0Plc9IVdBajJnXkM/UWVBYzg5LCxkRC9BPSw4aFZWXyouQ0pQJFJhMGNgZ1xgbTliakFOYmxpZ09UL1IkV1xAbTgpamdVUD4zQ1EsPi0yTUFPVk5iMXIzN0lRcEEsWi1MSTYkRFdZPiwkaT9wV1l1SkYoayhjLjQnXjlkRmdVJ0hkPStTKWpUNWNPSlQ/Xk1vT2VHRiNfPzwwKWMtblNBbl8rSGRPPD9rIko3RGV0OWVENXMiNGkwOVBlMk8wcXRcb1RVdT9cWU0pUmVmOzZvRyJPM1tUc0hXNHFNJWM6cD1WOnNfSTsmX2E+YWFfQWhAYmA6QGUiJW4odURbVldGMk45JU5pQXBXSy4rV205KGpkM0tAM3BccSVxLUctWlInKmtGUiYhSFpHPUpfa0ApZWNoVW4oLiQvcW49Mz1aPFtpNCUsJyY0NlxdTFZLIjUmV1xjYmBoPDhJPFE9ZEsiaWQkLyc6KFlWTm5uSSZCaydKLCQ6PlE7dV9jSGdyTWxeKGFKcFJXczFXWz9LMzBfTGxQcmtcZSwuODQyYUpnQltVMD9FLyxcSFAsXltXXEBQVEd0W1NQRWxpblwiNmddYzZcSG9gbFN1TWFORUFNS3VLaC9qdDgyPjl0LFhdK2pzODhYXHFTMzhAZXM1WjckWyRUXWhRYD8iaVpTL1JVOCk5OFZLKWwwUjVPIWI3bEw+Sk1Ac1o+ZzciTV86TDJFKF1CKyJVbGIiL0w7YmxlS2c8UD5KTUBTSGZsLlk3RzZJTWsrWl9vSzJHZkUlIzpSYEdALyolbFszUSk5LCsyQWhUODNgUHJSbk5OTSVBOFImTXQ2MHMlanJtOEFuYz1JWE1uWSNPNWhcWU0uJDF0PWBmYkliK0JTTF1HZ1pKJ18zTGgxMS4mJihgdDRebS1oYTdcWm8paUpjbTFTJlwsUVJBNSlKTSk2ajVDTjphbEFbbm5wTixEKWhONmB0TyU4QEwzJypdLHE3QThNSiFsOXA1S3AzJSZoYEE5a0RYYkw6L2EvQT5AY2xpRylTKVNkajtUKT83b0dtayVXbC1Ncz5EUEM5I20nTXArOl8wRSI9XiQ2MyE4Vk4qKVxvMiotTihZKzpiZ3VVXV4+VzYhYk5qJVdKIXEyaEpIWU4mOXM2KyJPI0xAWzBqZjQ0MWIobVZfYmM6MCg+LkxYV15bYFc8PUxCV2tbb1RaM1czOlJkXHAoI3FmWkkyL3JULiJrUzMqS2lmWk1hdEdlSi0xTjZcIUE0KUYjSSQyciM7MGZzU0tuJCYoWC5hZmhrYHAyPXNddSptUldbUCgrKTRQXFtvRj4qOVdoUjFLa08+MjQqT111Z2BIXkxpJ1YlN0tHTSgnTzIjNTpiLjYyVCFuJCYoWC5jTXQmVlctQyFdWWRkUVdsVkMhUkF0PUBuZFxtN1doUjRKQkJuP0VoSS5wOTxWMlc5amxQOWNddSptUj1ZRi1tUEJSQDooI0VATD0mam9UbWBhQHAxT0ZuWj5aSG5tXE1HJmJjS2xSW0VgR1BSamopWU80MHMuYGIjSzJEVil1XztvJ3UsZmhPV1xsNDhEU1lYMjZyN2ptIjtZSEtAb1lYQzUrUkxUT2ZdJlJXKTQwN0t1MG4kJihYLmU1KjZRS203Ll1ZZGRRV2kzLFY4WEN1J0ttMjFsMjVmSyRWdDgqKGNiNzRzWSxXPV9HS3ViQi9Ob1xqXCk/a0lNPkktaD83IWo3RypwSUs5R2BVcTsjS2IpVWk5MWc1TWE7a01fOjRXTmVYXmJWI0kyKkgpRiEpPjdSWS1qYj9ZL0V0LzAyMmloPkcvai5rSlMlajxzam5AYCg1PE9EbGJvPy01UjtaLW81QUMsOzh1WzMqInBJJzY8UEolayYscytpKjlrSzNSbm8qW3BzImtcbXNrOGluLEQ5LXFXR24rKnJrXitUPjFFZmNUaEJvVC0mUlpeWWYoWUdFOWZFTURWMmtzNytwa15IRE1kXS0lKEZtMTk2Ym5RLnNTbUojTjtTJltKZnFzaHFHU1pVJ21BK0EwMEosREhQR0NJX3BMKzk7WVYiJjUlRUJhMGJdUSdaL1c6UCtkOEZcdERxallwQ0xLMTFNTUViaV4wI2xvSyM1LWIrJylBOl1GU11oJ2JmajdqQTtKKzpsSklZW1FXJkEzXUQvJFwlSXRfQ2A2V1YlRUU5VTFFdXU0U1lPWUJrNDZvLTJvY08yKURuYyUsbUpIJlUtRUYjX0A1TEcoXVFKQHRpYDVyQW5WPykjPyY6Jjg/MVNHWEhbJWMpOy9YRkArLmVPUTtJSygxczhKQDdITW1VLSpya0tOczdBJVBrcTZIVT1WKHNkTFZwRFlwMm5DLGtPKTRSXCRFIShvbWNiUnBzLytHaT1zImVnMWkjSzpHbDwuR0tCV2pRKCpvTWEtcFRFNCpDTl5yLHNSUGEhMCgpKlBzVUchbzZHVXAjW0JlcUVQI1ZeXSFdbW4sTjchcjc9MTJwNydyJypyL247aUFeZi5uYkQ3LV5cUj81clBSW2lzNlsjaF9mKVpcNU1zaEtEZis+NXBcRjNWZWBGODphISg/PS9iJWV0OzU7ODg1RmJsUUdoMT1xSlAqZSZodHJuKkZrJFg1L0hkb2A8JnFdITUqYSJnT2hAYGssNVU4WCsiPVtdPFElXTBYQ2IxTlc0PEJfSW8pOiIiRj9vTjJfVmtaWF51bkhebFtxK3IoWCE2OW9TXEkvXlYhZClUNnVhMnNGbjAzanBsNGh1OypiWUM/PEhhNyJLUnA4PEU6a1dqbE8rM0BYXjFFSWJZLyMtMC1QKio8cD8ybXAhLEFDWyo4TCVJPTxvbChcQzRfSkFSXThebXFEams4KytuODE+dWZeOTtlOz5hcj5hMXJcLEtyLlBqXFFYJS1fXFo/bWJEJmhnUENuVDc/ZTdVQjtEUGI4XlZRcTN1SEdKRUVtUSIuSyNqXzQxVSxVJyMuQD8kLVRAVFcyN083ODssMDxFIiQqLEU1JDAhdWZwZmdeKEpkWmRbPkVOIXBANmF0XGBraFlOUVZkK0RxL2cmXy1zPyZqPTBJdC49Z2EnWDpFcjJba2ZyOjtUIXJVQWNjYyNkTkFOW3QiKis2MUxOXXVZKHJxNGY9bnEqPztmWSIkdUIoTShfXldhJiJgOiFkbFs7ZnVAMD9MJkhbOVA4KilCaUtWJjI2b2tUWzwlcCszVGZuVz5RNko9UlVeYiNZMkBUZnJxbTpWcm9rNDtlU2kyJSM8U2VlLkdgLztCZnF0J15ARV5ZXVQkQF8mRG1sYk5YbCchNiMjWjpeRk4oND9pMm5gUms6M0ByUGRnJWpbWW0hSUJOPl1ZRiJ1cD88TlU/J3BrUCJcMlo3V1RgdENgXTRgQzwncVJYcl9PZ1luaG5SV09xdEp1M3JsXU1YcSFTYS00aC0pLjNtTz9kR0VyM2dURSJHWkR1XWgsUVRvb3VbdCI4QkZbXmJHUzZ0dUlJOWQtWXExbyJBbTRbP1xCWVpnIiRCTVtyJiQzYT02aX4+ZW5kc3RyZWFtCmVuZG9iagoyNCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAyMTAyCj4+CnN0cmVhbQpHYXUwRD4/QlE9JjpWcy9SJ1NHP10zbTJjaFI9JmhMSS5cYmZjS2tWVTtWckwsJFYkX1BLZ2wiT2AqMzEjcV9Wbi1hQDVnXjJJVUk4TCJtJm5Pb25eQmFTZXJfU0hOWjY2VmoiWW1oWWhGI1hYNzU2ZG90a3UsRC5CTCdBPldTb3E5TlZzJl8wL2ZJaGZBT11iI2dDKilKbW1DTFlyal5yQ087b2QuTlRdXGwkKz1rTUIiJGhSUjNcO0xZbi08YS1VLm4raFdLN2JPYCY7My1sK29HNmdFSEMwKidgXT41Q0gwaEw6OTBNS2Y3SGxvUFxLXzZGL10xJldfI0gxa2NMTjxzY1VmXW9CQipFXEI3MVFlMGAiaChMO1NnVUZQNVBlMmc+YlAuTTguQFVdbE8nY09CIU8kQChVKi4rOEFxTEUzalAvbEZ0KT5hIyc9P0BLTStwYExvPEhBQWJrWWNjK1hNQVxJKj1uMkYoIUtdZlMmLHMzTiI7WD1HLVVAcjtwSThgO1slMUc0W2lkaGdRJm1gSUJZYkwndUpDP2hMYWNqKEciaj1ELEYwUGZCYU9QPVY3QElibCpqXiFlVzxqLVJaW0JmcmFXdCNPVW9gS246VDRSLTtJMWNeTzkzSWUoJjladSwqPGMoWjRtYkk+YyltJFFfOFQ+UCx0T2VBMUIxblxkcTBWNkVsZ3JFJDZUNitPYTUuS1pNYkltJGlhb1JdXSIuKUc7Q3VHYmRqUDNUUG5SVyFOUG0oLyZidTtGci40XWs1JXJNLzxyWz1OREJAPldsUSpcazkjXC5ARHM5QFlYUHMsYk5EQFYiMU40V1IsOjBBK15iKCtiTTVpTUdnU01WOC5oQ1YsX1ZaJiUiQlVuQig7JyRBa1dTWzslMz4tcEIvJipAOyltYmlkIjNNS00mTSU/ZSNlOXAyNSduVCEyYjtBXyc2NUBRLiFiOVooTiZsWVlWJDwuLShaXmRiPGc7K0VdakgzTixlK1cjMVNbLyNUJGEoLDY6Ji47SDhnMU5vJCZCPUJPNW1VS1VvRExZLCNENlMlUSYhY0hHbGhOLzBrUjlbMEtxXihjKVJlSl5KKkpjPl9USG48ZGkjO2xfN2JxX0taR11Pc1JsSF1ZUkpgS0AmK188VlJaOkcpYz9wLi9hRUIvPlE3T1A5NC9TNEZnYUVdb1hIPWJOIyI4I24uK0NFIldsIWBJT0xBcyRWcFxON2AoL0QyTS4xMFkkTUFOXWdXMFk2LTdGa1habnAjPj5LXjVHWW5NXD0mPjJRWUJHImxkIkJbXm5fKmdWclpDZG9kRWkzUSZwTFo5WD1tVkYwJD1aRj0vMGxlOWY9OHNvLT00MDxTLGs7aU4tNSVpVGtQOC8lQSxaXCs6TzRxUFtRPzFfXzVLJlliWVNDbXFgWW9QPSMvQig+OG1fJUxsMGk6NV09TC1HVD5BV18qOF5TcjBEIjlHZW91KigiYy10LEYsY05JS1RLOW5SXCReZGAnXC4qUWVrQSs1Zic9WEpbNz1kSTlmMCZicykmLzJlbVFNKU9VXmRfPWtCSWtTcTsmam5eWSlnNV1iIURvJjExKW1CRDwlOGJtYz9ZaTA6Mm4zPEknJkRLJkQ6Nm06bzopLj1TJkRFbkJDUU0hb1AyZWFjV00kTVxFV1pjXDonKF9saFMhKi9LRUcwZDY5aTluZ25Bc0pjIkRHKD81VF5MRiJTR0hAOS9BI0cwYmRtcGxCKV9dNV5DKkxCQ1dRRV0pVkAzJWJEPGI2NVUvb1lzSisuY2VEaG5NK1NsMFpfLTwzUVRUcEEwbGdIZzRhLmVNRlFVcF9NZCFdNiI1ZClRIltcVSUjUDhJUkJKYU43NDkjP0Y9XmgxJlU5YFsqMmdFQFEqSmhFMFI7VDw1bjg3a24jSSQ0b0NuZTlmXFdKKjYsTEQ3I0pmKG1gcj0oKCUyOVtIOUFwdFdHSSIyP2x1Ok9gUDRqTSo8YTJqcFZYMiUuU2kmRV5hUGI8XDNqPGstXS1oRVtFRWkhIiMtKFBpQEw+S2M3Uz9JL3VKayJtXSc9SCQobi4vMVVcPC1BJGx1Im9HR0pTKTknNkozK0JLMTxKUTRNIVJPIVkxcG9uLTM7KVltOXFtJ1s6I2snTFdgcSIrIWwhV3U4KyMqNyg/JVMtSFloOSdoJy8rcCVrcy5CTF9HPj0wTTtQQ287SUhFVUgwWTZwY15CWjpOKlBLOWovIzljcnM0UExkITZJa2ZZU1k4WTxGYz8uOjdhbU5DPWRRdHFjLT9HZyo1KEJ1WHIoJ3E3OUlRXEokJlRuSDBZSk9hTTdGdCYrOkhVPEtsLicxQFhtam1tbnQkOHFmLDMuOSJSJGFmRDtiZTxKdFkySEwiPFExbEZTQHInYy5BXzhNTzRiIWxwdCpqNkI9Z0VbY0UiM045VkxddDNYPzYoTm1FaDdscypQcTxxbSxIKjI+O0dWJ2QyPHBsX2JhR0dlYWQzY0pvPFA9R2dcPFY8Sz9GcidJIU89Qj08bGlVN0pGRkc/KVknT0VsMT0xVEZeU1o4ajFwUyVkTmxkNGlvS1ZIaUljJCNOPkA+WU4nXiFGRi89VV1KYHAlVk1hTiJGIkRFIVEubjdDSTkkPDwkYkRvWTMiRW9eOkBGVTJwJy4hLGdWRWwhcSEqYztJNV5uaGZFVWpzQz1WV1pMP0knQjBDWidFTykzPz4rSz01WmMvSEJkbykjOkNLSzpwRVd0MFhFXy5cQj5ATXBUMkIwXWZZQSZXTVNJYV5aMnJGIytKKlxSUm5+PmVuZHN0cmVhbQplbmRvYmoKMjUgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjM2MAo+PgpzdHJlYW0KR2F0bTw/JCJeXCY6TW0uZlZiJWwrZyxEU2ZmLChVMWk0Li9uQGJDPGpAJ21kQzViU207aGsyOG11X0U3LFlebm8mZ2hUMGRkQ2xFbStHWV1cVGZrKzJrKEpPVj1hSkUmYkBFQSZHJHA3ZE1xSkotZjdeJVpTVjZEMF8jY0ZPbWJBT2k7LEVXbyhlVWszYylGZXFoXk5IOFc1VGdtcnFrXSwpOmwkakcnSi4tVyVzb0chUFg9Mkwjb1InLCUoVEZqXi5bL3BmdE0yYk8qKmsnVlZJVVJVVWBnXzh1bVooPmFMKTwhLCdkTi5KVSxcNXVHT1cyNG5UI1MsSUNuZkxrYiNLVTE6QEFBPCd0cD5gLT40Tk8jbFQqM19JVyx0SktOaDxcOVwmOmZVak4tJipmJy9GKGFOW0hoMCZWYmRoXVZOKSspLm10REFQLEk6IVZhbSMiVlJxSCVcXksycjFSazw0NE0sbSZmSj5JN21AayIvZklRb3E2WDIzPVhAM3MuPiYpbGRqZjVXNztpTnFPPWtbZl4raU5AVldZNVJnQkxrWjA1P0thaCxuMnMwTGxSRWsoPHFPW1tXVlp1Y24wN19ZKzVDMls/Ni5zU1Recy42M15zTUNDYSVqPCVQZWlKPD1sPmxfKVRuYTQ7QytWPTNoJkM8NycwUyp0ZjU/cixfTTdCSEtGaGxyK140N1hnO20ndCZkXSFBYSNCSkU2R3M5a1g6NSJxMHRML25WQ21kdSRBR2RcLj9jaVxWNk5ZREhtcVBwSy5oW2VpT2dYUVlFUi5vTVIkW3RYVHQ9X0xxRlxvMW0zJU9ldT5qKSIvTT4hJ0lmcjUiOFlfQiNLIzRpdTRdPGc0ZlNLdVFfPlZNMT00O0Y4bzUoMXQmKjIhNCpiXHVIPDJaXVF0RFY3QDZcTWpfcElVUj46UCJPP0whMmstdC5aL2oxMj8+JlYsODUubF9HKiRyc0VJJztXSzRIVlVUI0tEOkpHS3FSRm1OPUY+NEA6UlwqZnM1SSZZYCRiO1MwcnJCUzdtJFpRLlpLPy0yIiZnPkIwITxSUllgQ0lIaUI0PlskYD1haD1EYk1EXyE3NDYkNU9hUWplJD4uZVpCRDUsT0BMNCYtMUVYPmdMKFZ0YU1oKm1AaCtrWUdaPWMmRDVuPDxoNm9TO2FMaFNfMSxZSSohPyFvJVtaPHFnLVB0PzBLZ2VjWFtxWzdsL1ZWJUhbKWRNPitJO1oqUy9tLVcrOishXS1IOjVmRk9OczJMVTE0Q1pfT2VbZSZxOT41JmlVRmA7dC05cyUjQ2lSNTJGRGFVNSNub2RDJlpCYSo1aC08QSJHNCpbXCpaQzhHKGk8JVopIj02XFZiPVdVYC4tNFJcZ3AmRUxFa1ZqaFRTOmdaay1DXjEyYWgyPTFdakluWis0OlljNTEmT1dyYDZELlByTWxXZ047IiY9RjtlSSo2JzoucDVPZGcoSV0lZTY0RzQ6YmRaPzRWZ0lYLSNmNlQqVTRCKT9HQF5QUG9eOmJJMSpoK0VhIlFlVSdkS1kzcz5EbUxdJkpZKD5xPC1cJTtpX2g5My9hXEYnJC8la28uOk5XdXJKXj82NVo1dGx0OjJrMkkyRFMxNEUwZ1UxPGAuOUtUQy5VOU0kdDdFYmNiVTZqJ0sjYSU3Kk9EWVNbJ2xKPS8jWz9FazQlcVdCWmZsJSVnXyFuWmsiJDxGO1BMXXRIc3JWNlRtSzVYSjEncEctalRIVTEjY0o/aDVMO0lIOi8hNmIvaWYmcWRbPCdJMSNTbkg0UkY5c0ZcNWJdaWZNal5SWlFyLkgqJHNFWitUV19lY2NqKUVZaTYxYEY7SjBZXD46YloscV9yWi0pcj8hW2plO2JEUWdQW0ZtPD1UQmE2Z1wyaXFpQVcyYE1yOD8/M0VpR3AqUUtuSyEhU2NHNFY5UiRLTz4+Xk49PCZfRjxfX3FDTCk4LFFfQ15iIkVVaFhSTz8yV1xwJW87UyRzNSIubVphb1xEcixxTnFQLz5PL1BXYCYlJlczNkRTQGtqKUxCRnRPKl5YUlxUZCpRTChlLSEvKUpLXCJuJDdmOSgtc3BUNVtmbyR0V1A1LGJSMFlBX2g/NyZXX1dFL3BTT1IkJlkjLU1SO0cyUS0oN3EiVmQvOT4zLWtvQ19nImUhUiZ1TFVAMFdLcjEzZTYwTTQlJVFkTCoxOmpHbCYyQmAjKWcyXWQuXXBmSzw7aS5FOG1PYlY0a1leMS1hQEYsRG8yXURqcDNYaXJnRUZxMVpwaUI8VFxZbG0yZm4lbl9AcXFkdTlCcUwsLzdia0lwZU9yZ1RHM1RTNkopPVFwbFAhcUJVLUFWbHBBPC1ZXjVVPU9nVyMyPy9hOm9KI0gxIUtDUClYRW9iR1g2STs/PjRPM3AqIi8iY3FRUVJUWklPakhfS1B0JXU6KDJlZydkU2ZPUmAzQGxjcmtKJkJxV0haUjkhQFxpbmU2KkViWUtlZFNZUCVKIzViJSJsMz9Jb00zYDpOU1d0WmJcKHRPVzdPXkZHMW50ZlYzQ0czSiZZRXUnZ18lalIwT0poMmRqRFVBRyZYNyclTzFFRlM7cChVMXInczk4bDpYWUFNWG9dJVM8XThSNmsocCMvNUNZcWMxQFlfIWViIUFxKTIqZUwjUyg1TFRsK2JaPWYhRFsmLGNtYlk4SEY1UDknVmRfakVmKmAiKSJAYzhKIkM7ZE8/altsLCQ6NyluU14/LVBuSSlTJE8jTnVGYSplM0MyQDVUMF1NOEYnLzEiJ0RVZChlJzdOaGwhcF5DXCI6MktvZCsrX04tUzZBbCNrNGAtPDtMLlM8czVtZk1tRkooWUlbdHFhclshIVZKKSxyS19gOExrbmIvSF1fZVEubVUiciFGXD9GQ0gyO2FxI0tDMXQ7KW5QbkNxUChIb21QYjo1cmNDbT8wIU46SjMmY2xBOFIwIkRHUjRqTGsuclQ4IWZOL0IkYXFHR1IjIWtAJSFMMnFbJUZvIytqJTtxSyVZYEUqUj5NbTxqdD5jTi5wTm03OkBzSFBhR1kkY1YwXDZtOG9ibVZiTE1sQXRGaFxoMHVzVyhcV0tkL01POWQhLy1DSWg0YVY8SlBgNCttJHNpN3JyPlojOFo7fj5lbmRzdHJlYW0KZW5kb2JqCjI2IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIzODkKPj4Kc3RyZWFtCkdhdG08Z04pOkMmOk86U0ZCLD1SMk1KUU05QypWK1ovYktcMDM0NlZRIVhgMDVbJGYhRnUxc0NeLTYwVF5fa3RdIkNpITYxWGVNQ1ZiX010NzQpPkFvLC8/NDdoTC81W0UsWCZSWlFWTC9rKSpgTF5ua1I9TmNpQEQ+NjkrQjJSVHU3ZC02bWpySmhyRmIhdSgjUS1QOEg9ZWhLJiZXTjFiNmM3b0hvRWEtUDEnTD1bRlRYaEVXSTFzJEZDLicvXGNBVF5FXzUsNyskNDlJYjNrNEhVRk9cZ1FaQj48bVM3cjBFXWMzNlg3JCxrQ2w8Si0uMjprOERAcms/NDNgMVxlK1o+O2lMLV0pdT0oS1ZiIipgU3EhaSJoZztlWWNoNE1sbShVLm1jLy9uL11OLGI/bXAiUF1kSCUjU1FySjQiNW1vb00uamk6c1ZdMXIuUignUGI3QHMqIlZjdEgtPTAkXDMkMFVyOVclNVQ3W1VIRDZYW1I8RF5WWVJWUi1kMyorR0E/Y0tnRXRGN1Y7cztaVS1zXCYhTWUkUCJAW2leOkFWJl1UM2ZiaGlyJjRYZXVSTElePVNDZ1VAOjpIUStKREEkNEMmXyYoLmZyYC85aTYlPSElN3AhVVVwJWU6NiVWRzQjcnI9MFMlM1ciKV9nMTMhJUEiN3QnMiE5Pz49SUZhNFE6QWRLbCRlUDsuS2pWQEMyakFqSGlQNDByTFAsXUhTW19idTlZSy0vKCozVW09cUs9WCpHMXEsa19EaCsrIUE3QCxKTWZ0OXRaOVBER087RGoqLFBnK0c+cGFJV01SRUJjXmcwblgxUjY2Xy4vZWBsX2I/NDxcKXM3VHRWKl4iZjA9Ly9rLmktKVRrREo6K2koRkQ4O2tmUlxWJEkuL2duNkdoPToqOyQ2OG0wMSoiVlhXUl05dFIkKGw5MTBtOG1fYFhfXk1YRjknMVt1JV9sZEBidS9nOnJWMjxsKykqSGMrV3AtIyFoXypPQmBkJmhLOSpSLG8kW2xrITJoX3VoTjY6YWUkbEt0NVlAL24oUV1FajhTNEU8YnA6NEsmKSVWSFdfZFcuXFtGMkkzT3JibDVGW21HVmZfI243IUMvdUljWVM/aFRrajNDJikzZz9aQTpGdWpRMWI1SVFQQUNdPHFiRyo7OykmSjY1X2JSIzZLY3JGRV9ROEtwSWtZaVI4bm9pPFdiZ2YhV2xHNj9OQkZwJV1HaWMqQUhRImhTKFtTUkA+PjEzXjVYW1JDWU0pJz9NbzRkWCdzXDBsSS9SM21VYUtZT2tnYzxqRDNdXmhFKS5RPzomVVtZJTM3SW41LkNzIXBAZzhwVkwuRj9EZlhdMi09WTNvczdkLy9HY0UxVmcpIkFYLyliNyk0Wl1TMkFRUmJRa05pMVg4VW1pXTxeMj40U11KZE1NJUgvV2ZIWS8nQjtUbWVlO182JSgxYk0kMiI4PiVcL0VXbzlOdTtyIiRdaS0pYlhoKzFfZU9VZkE2JFNeY1VaKU5nKStqLnJwQ0RQL0QnYT0mKCNzTmYpRF1wMXBJTDdAaF0lQCU5RFdwTnVLLFQ+IzkqazVlVVZaLz8zNSIqNkt0dU9hITROPCg/XWQrLCUnS0U6VTtoP0I0bFBrVktVKyQtOmEiJl9VSmxIYGpBXWNgTVQ7R2IlVEFAWFluLkYyU3BaKDJUTzNcP1xXRCoyWlImW21XY0tjXTNTZ15lJShgIyIoNCVFbSpLPzJvLlg4Xy89IiJDMW9FN1tqOypfPWQoRlRxRChVKU1oRmUyNDE0QUJpPkE7LEUyPFJYNzAoZDd1cC5NcV1vLS4oZCpkcmE8Qj8tPXNzVltcQ2NqWEpoXDA8ZHBEakd0TGcnYHEoUExCL0dOUWcqQ201c3EmamUwZUQlRjxZVWZkUyNGOmBUPyw0S14pYGYvLWE/SDBHIi4kbSlHbSlcXEJvaFVuTnUqakZcITZIbmhgXE81K0NlcWNGQFZmTlwlIzgiaW8lV0NDTmE9UjArREZOaiEqUVcmVlcyNkpgQ05aMV1gSEU9RyVhUWoxVFJsdEYnXUMzcz9uPEZHSkBLRFBBJE06Q1RIQmBJQ09GYGdOKWEvKSU8Ti4jQyUsblVLOVs7PFpjVG1uI1FVT3FUKU1BOzhsJl09JkIuKy5LbD1BJihDImhrK0FzOTNyRD9wY3UhJSM5LlUiTUhPbFU1NUAhVGNRNDtXS2pQcE0wSF1xOSZlXm5CQmNRaDxZLFRrXVA4SGkrYEdaPE9KTkNmQC4oQltUOy9UKjklM0gyIzcqY0N0PEVOZDwqX2UjNCowKTFOITRUczE5VFZxaUFSLDVnYlsyLDtkSDVsImdvIl5jKGpVX2B0PiNoUiFUYkhiaUxuJDAsPCRoM0Vga2xeQUo9NFg8WHVGMCFzUSRmKlJbYHNmJ1A+QDpuUkUrPUhYI0ZEZCpNLXImOT9CbzQ3NkdDK2w4ZFlSXE5vcU4vXGNobHQ1SFBXLFhvN01obHRvOFBWVVBHQjJTQyhPcEZkc1ZeTm4uUVFNR1VhIi4rRkReWCZoN28tXio7ODpOQGhVQ1NIKE1JYGlRJF8iJi85JGBNSEY/RDhhV1wrJSlDM2w5WzM7bkdgKmNpJydZQW9MOFVDMzJhclMoOk9ELjsvazduO2YiT0k0Om0+KTJQcWd0RHNLbjYtZlxgVl1PWlZbLGFfbzJTVSU6TFNyYXFDbD8rYGohJG01LmJZcU5TPjw/RWdeampsUSRibSRPL29DbkVkcVw0NkBFKGk7JmcqKjhiKUFwSCxtIlZfO1xiVm43XU42IiJVa15TLT9tRFgmLD1PcXA7OytnTXQ2YGpKJmVBOydlUFw6bC1ZMlZPdW9kbCkka0QkW2pzMHRiMF84LF8jRGE2MWhqJThaNlNuOD8sUzkuanMlKmozaVtHIlxjUVE0Xl5BL1lWVSs1KVk9Z3JQJlEnRlM9bm5hXkBLayNLMT0/KTk3OjcpVCNidTJkQE8vPFBANStgJ0BcMiJzSTwqT0w1REcxQ05oXDI/bklIcFUlRWVmXmdgQ1xlXGJjTCh1W2tQTClDPlNUPkZIOS9PUW40WCpaT1RhdS5zPF47TEFnaVZlIT5uT0xfW0cuIVljXmg9OTRJMElXS05qJUcoYixWaChNX09gPVhQNmYkUjErPGdBfj5lbmRzdHJlYW0KZW5kb2JqCjI3IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI0NzkKPj4Kc3RyZWFtCkdhdG4nPkJlZjQnJCZvJC5IXWs3XGVmQCdpdTotVyxVJk46Njsib2I/PHNUYiFYbCk9Pj0+bmVkbmJKbVo1ajBqLSomanNeckRPLDFWYGIzI2BEQ1M9T2w7QzhvdFdta0A5RSRTJi0lR05vPGZaNixSWzFHMGFvcG9QREcyZ081IS1hIltZSUY+LlYkZ1BaVTdYUy41IjRlbHJoIidjXCdlJEY/YSk0J0lcVkZQQzhMSUo+ciVdbDI7IytMIVc2PTZxUjM/IThtWmhLPG5UK3E6JGMyJShVTUlxP1RgSm5SUDRmclNkbDFGJiZWZTdxPmUqOzhxKTVfPmA2JUUkUj1xPE1na0N1XEdPNkJncSRXXHRYJWkkZ3M7XnBtTEVfZGlTUU8yIXFcJmRsUnBxViNXR1FDIiw/W0M4O0IuZS49KEtjIlgzWFc4KmZIUUFGYHEncERvWV5CTTNvRVQva2BRWyNJPTlCUjBvb0k3P1FKLTc8bGU6TEtvcHIkQXUlakdyLW1IWEslXylzI003VDZTRiwiRGozbV41MDw4XFVhbW48WCEnO25hVHBvLF1wXGhRZW5cIlBmP1gqOCk6a0hoXzxHNEpOUV8kZCQ5PVZlMkJmSHI6SSZHMDhxIS41MkEuKD8rXWxjLDtBUmoySmhMY14iIW5ibkkqXEFEIiJyV2xiZG9iQ0Y3RThaNHFebWM0SDYzQHQ1MWghVltPR19wPztXaTY5QEhTVlBSYz4uVCE3KituakpcKjhIa09pOFBhI1AxRSJHSycoTiVyN0IkdFNPO2dYJVY1X3J0XklWdSYzVidEXmM3N3Q2ZSFRdEpUZ1RyN04zOFNjPFFxYj07JChBdWAlb1FWYidANS8xZitQUkxiamBRSy4vPEpebEZwX1dBOVVcTShyITlSZGNfRW9sZDMpWStqXkUmRl05Z2VMbys0OS1yN0otQlpiRkVGX1xYKDc8IWFoc1lHSWZHMFZLMEJPTENRWS9oYz44LTYqY0hfNyQ6XlwsRyg2SlJZMXJzMUZBLis7OEIzLiYmLiQmcGA2X2I4K1lFQFUqMCtnPFInPXImcm45SDMqLz44SDtrZENVJz5pZDVEZU9TcW0/JkNgXDE5ODVeUjpxa2lkdCFxRkIsSGhqKixEKCUvMVM4LjlhaVdXIjZRJm9aVE1acVFrRT9IPTs2LGlvSnFhOlckQEwhT1tMLC8tOVcmPVI5SGdkMi90Wz4kI0Y/WHIhLUlaPUdBaURcJyVIVFJSN2tdSydsJERqWV5bTDR0RGdMIVNXcW1aWTE6T21KYTdCWzs7dDlmKyJYMWopP3VsKU5Dby5ZZWJAKDdWUSk3a2I/Ol9cQnEkSjVdKVZRI0VVQzNoRGBMRmgtRDFNJEdzLlEyLC09VlxfRTlLYEtmVlYpWjBrRTckMSJoMDJtTyJXV2JnOyYtRXF1JUZSalwiblhPOWpca09yOktgay0kdUA2YXFsN20oVlxFOXJbZlByZkEkVFNbPSg8PGY0IlVoamE9MzZNVj9jIyM7Pz1wNHEmallPWUhfbVYrZEc8TlEkQWM1KUlVY2ZBbj46WCxdbGptYkM7K1MmajJZOHJqQ05AYjlGZDIrT0JUJT8nM2BDI09jKzUlUjM6UGoqM1lcWU8vIkpAX0tiP1ZSSWYkcC5gR1hpRm1PPWUvOkVoZEMmMGJBZGUqWGMkOW8tXVRKW18sKSNmRD1ERWZ1O0FvX0A5cExsdTQ+ZTAhNjs5c05uMTxhLi9ONlYyPUFqMlhFUD1pL2MnSkpbIUtLKS1BbkIlNEVZJFQhJz1VcWVVJkI4OVYmSF0qZU5vTzI1WSxOWmBwVWQ4J3AoWDxqMmxfT10vYztgWF8hczJLT0o1NiRhIWhuLFNoc1RjJ2gxPlhnOkVhWzQjZTc8VUBjKEhIVDNDM1EqKV8uNS1kKmc0SFozMHRGMGwiZyxKXzU1XDJpcCIqbkAza01zQU5qaS1KcE5QNG5NQ2RmUSRRWzFWVmFMaCsuI2hCTFxobVlbRSVLYlwpVj1tSFtbUEdXUlMoTUMhWUw5M25aLWFjJ2lDNGJyRnMsaD8rUkFRbVhBWjZsOitXT2gzUz01LipCKTQ4OlVLMlVFYldXaURcJlk5blhNLW5tQDNlPCdaNTQ2K0NEMktOQzdLaldjPzcjbmJFWW4lMDlKVk5tTyNuUyk3JkI9dERbOltvbV4tXiRlYDNZTkM2JUQlXU5mSyEjVyY0O2xJcy9ZNCIkRUJQdCI9ZkpvPGo9biU5JyUna2xhQE1WImdIayNddE9FJyM5TUs0KmpEMUUpWXNKcGAxWEAnUj06ZjkvS1xWOCo8Ok43bEooQSY8ZGk5SWBzIjU9cD1HbT1idXIpYzNqSTppZlslay9cLTkyO3BeJGxmbCM4YlxFJ3VXLiVjYTJHQS9MJ2JAOy5EOnJJJmhcV19dazFsW0ptajRSWC1TcSk/Wj0+RDlIVixATGA7YDo9OVYsJi5aNUtidEs8ajQyTyIwOWVrMTdBN0VHMXU4b1JSUnE9bTk2PS1FOXFBXGQ1VWk9RVBYZzpaJGk2M0dVMS5cM3JyMFRbNSdVMyNgSTZFOGosOUQ/cmgkaCFAV1hUPlReXz1FL1smQD9hMVEwX24lJixfWitLZydWZXVqNU5UYjBtKCdsW2srL18hLVBjK2lwWzFlQ25IX21WPkIiRGdCRWNyO1tEL2lvQz4hSkJwKjlkUzVNaXFjTlJrQiM9VmU5Om1iQjBLNVZsRGcyKzp0YjRJSSdqOCdOUFZHVWNMRXRDL2pzIzU8Y2NGVUwzUWdvO3NaJ04uPXE+JCghaVEqM1NwWClzcF1KJiw0Pi5nWklPO0NKUidiayQuTk1MQXBLRklEOV4xW2RXL2RsNUksIkg8T0t1VClGY0pEbm8/YERhcS5QKlEqJypAKSFSZDhPY1kucU0qVG0jMzcuXjFFXG9CIlRdZWxjdTRMYC1vbl81OkRLOCpAQEwibCdLWUVQTXQ5NG9XLlQ+Pig0TjEvMG10J2o/XS46SDtcZUldcW47ITRRLllWSChqR2dQKDNUP0RwT19AS25CXlRVOkIhRj0pUWtbZE5pOEQtY0BLKUVQbylJKiU9QztPZ1tGKj9LbjZzZVlwcilxTU5IQm1tRHRNc2Y+YEkyZy0kSkQ9OCc6JGItbTQxTmFfYEhdNHFMMUsrKmBFYDBWSG5aTU5jZTg7MTxMUyRMKTA4c2ZQLTlqcT1WXTJVWlxTJiZjclAxOz5naUtKdHVmYzddJ2M8QUN0KWI1OFQjUCsrVmFUfj5lbmRzdHJlYW0KZW5kb2JqCjI4IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIzNzYKPj4Kc3RyZWFtCkdhdG08PyRHIWwmOk87VlImPzhCZlNVc0hMIzddRz5wZ0kvWE1jSkxJVGIjISlbZTYnI3VnJD1wUG9BM3BhYC9aNS42UipPMVIybGswRCRrKW8jL0RJbCZESCZDXk00TEUpWj8wZmJpZTs7QSFDSS42bF1aUGpeazxtWWtrJVleS2U3REEudGhTSkBrIztodXRedSNBdGJBS2JZWXJvNVMxZGVSPV5eS09bYmlBYm4zXS5FNjQ5R2VTNkFFa0hyPlZbJURlKzRgLi9tITMqdDc/KC5tKUllTj8sS29vbHNXa2syZ2ktLWZFTixhKihYOzZeQWJISU1DYmBkJGhhPE5AU0gqbmpDIiw3MkBvXjdWQlRaVithaCE/Om0/VTNMWlZLRmFpNj5AMCluNVxocVUmQj8wYklqI19YL3AtPHAmU204RktkJmU3P2U1IlAhKWQxdU46cUE5PD5ecz9pXGNdZXRnZCgpTSZxOyExcCFocHQrPWdOXE9WYmdbJldVOTVtLidCM0BKRGBKSm1gWUwvI29baCJuNzUoclM+NnU0b11ZWjcmPmA0VC9ORyhWRzZHTj1NUEMxWjlSUFlvWmhZN0pEXSxibjEjSGUhQXJDLkddK148NSdJVylJKyU4TS4pYlI3U0shXDtvS2lCZF9YKWZwJT1Yais6OlNRPCQ7cyFPMWZcZ3BOPmcxa140bTtUaFgqQyYzVSc1IypgRy4lJSE/JFQtdGxeTGMpWXBIRiNCLDpLRzw8O1YpYj5LV3BwKmNBMUMqJ2Q/dHAzTDYiPUYzaGExdEJqLTleQSEmKGNPSiZkbGAmTC8uRkg1ViRBJGQ6XWUuX1JrK3Bwb1ojPyJdMlcsLEY4WWEoVV5RLWkhMzdKXkNoQ2BdaCE5XWFfaWRGZFs5KUUqK0JjTEpFdVFJZXJpWyEiLjBqNlZcTk5rSWxxTXBuR2wkMFxrOF1iMGF0Rl5pYXQ9TGpFPnMvMkk9PFo6MSw6TlclXypDLD5QXik2WCRXUjhpSD09PFssR0dBLTk9XkwpY2ZmYmssRlM2LUE3NW4vZVBUdCNuZGZobnUiYzpWdGMza1xsOVhXKydsNmItQ2lYZnFWZyNTaT1UMzNoNSc9JmYuRWlfI3JXLVxpMi9YVEkockQzKms9REcnO2UlTm09ZiU5Nl9qVlNtImZmWU5Ca3UmNnBdZFVAXm1EKEk2cFwyWl5wWGxxPUM7bUlPPWtqbmVxWWY3XChkLXQ9OWU6IVgzVTJgI0RlXDM3R1EtIy9KcDhuQSwtcjtDZCdzJS0mMGRpVGkpQlkxbHVlYzxdViQ/TUY0P05fWEBkPS5tQ1BgUzFBMFZGal0nJzdLcGtRbjFYOGkoUzhXRmtBWF1FMCRtTiViYzUhbjI1YkNKJz5vOT1eRVoqOk9IdTBvXFJFWGk3VWxdLkk7aDVUQyJaO1dIPGpcZmgoJD1KQi9wW1ZpKEkxQm84O21FPipDcUsxNiQ/SE8ldCMiKFklcl08UUNkIj8mMU1iUGNqMW8vZGBXRzBfRl85Qk88UTQ3YT8nc1pNaDY/aGNlSU1kW2lLW0FLbVs0am1ZdVUwIU1OLkhqIXRJdDdAIzFpcnJ1VilNOStsYDEnYCpaIUxEcDsvJjtbKllxWGtiTyIyPzdjakEvVy5pRDxTMCR1bHAvNTRudCJkPFBtKGRVWisuY3RkXGMuKjVdJlhoLiwqIyhiLEtNOk5NMDBqUiFaSE9sRmtxcz9NUnElV0hBXjVXTU11OFNBUklKSWRKWV5GS1NQTVxCZXM8c2FWNDNDJSZ1NFZIUFoqOlByOVVJVipZOFlsQEhcVVdnUCdCOkhYQl9bPVtxIkI0KTU/ZjJrPWlROitwcSxjPHBsIjo5WloraDYqX1lDMEhtQkIqclcuSWgmQG9yZUU4c2plVHFnIjxCQmM9YGM3WEtwW2MkalVmcjNLP1BZZDxAaXJPP0MjKUdHUWwmQUY5OHJDJkdCdWs7LEFSLz9WW0lSS3VEKiwoaWxkWmA9PlMxbixeXjJmM0I3SSQ3cG4sI2osLzM4OWEvcDJNZGtzMzZVLTZvUFVdRyZTJ1pdOy0+NmpFT2U2MlNYIXFhLEVUMWc+I01HSGE0Wlw0MjQ3bnBbJStQOC9sV2EhPE0xdDc6Xyl0Ykg5QyY4US1JKm9aMVtVPWVHcVBgV3ItJzVINihBPygiY3M1PSFwRGJfdUFWXFZyXSt0M2BYNEFLSCRSJ3MpREc1Q0s8Jj1TKiNTb21eJjJzTzIvRi5oJCleNmZibmxbbWFIPDtJZVonc0dOJ0guLUZGKlcwPjVoOUQxXlVCbi8jMl9uWGBhaVRiMmNaMVwmUUYrYFcrWjZIdFMtXGhPUjJgOkcmPDNAJEVnR0kzYTRIQT5DVCktbmxDJ1ReVUE+WlItZVdFLGs5WU9QRU5lIWNXXE9YMmdaOyM+Q0tjJjY0U1REQjY0UyN1Xi9oSldAaGg1MG8rbDdHWGlwOS5XSSQlSFIwcExqTCEyaVhtQW44KFJIZzwtKD81U2NqNmIvWUslckReSDAxP0FGTDR1WmBnRXIiXEkyUE4sOVRcRiVZMWRaVi0mQ1RrXUxCc0U/SSxSJTg9MWA8b0lQaS9VPGxVajI2MGdUWGBqNUdsMzNcVT1IRFpoR1xNMCxaKEwrIyZxInQnQUhOWWpualo5XFpPME9DI0lbczxNQVFWMStbaVg6YmojMEBoP2ZsRypxaD5bT0ptbTw7SG9ESlxNPjxHVnE+b2NAQiZLaEVyIWMrcWRvV21AbCg3IzVmV19jUD9mbSouYmRGTltQb0dmdCtwXUZhTjk7PjRPOzc7QGtRdWAkZjtiLW9DdEVdRVk6TXBXVERJQT5tQzZIZGRgRnJVTlZbO1taMlxbWSYkKEBfT3VvXSRpVSpNZT81UWgtZjZYYSVHSnJ0LmleKkhXVmI/MlsvbCJKSWdcaUNFZzVqNmZfPz1IJD5vPlIuR3BcUi9vXEM5MEw0IXU1TEEzJl5DKG8pUUJCWkAjJS5sS01aKyIoI28uRyNkRHJRIy0nL25bUC0+OWJCUGtndDQ2akVgbG9uRCxoNC1HOmlqQDRvTDgybz1bPCNVLWQ8VUpQZFc3QXEmPXMyZGZOTlUyZjtTXFFraikzKTlLNzxvbzxGbmB+PmVuZHN0cmVhbQplbmRvYmoKMjkgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjIwNAo+PgpzdHJlYW0KR2IhI1w+PnM5OyY6V2VEbSpkdGciMy1NbTRcbChbJT45QklUNj9VXDdHKDVsQFUjaHUxckknbS8oazQ4TTo5aTlQUVIsLSooY2NHcFk0NmQmaHJqSmtrP0otMyI9ai1KY01KVU5lI2M6JTpLYy5pUEc2ajtVOUhhaTxEK11pN1lRdDQvUyMnJVIrZyVAJDBRKG1mdTxpIyFOTSpnVTtxIkpPKlBxMUw2KyYhc0JwbkYhLExYQjsiMV4sNlNAZ0ZrXl4raVVlMUdTYkAkTDVEOE1GS0hKXks0dVhVUkNXT0Y+SlAzZDQ0ayZxTHIpPHAqMk5bOzAxPWFmTz0oPlRxb1NKaEFfTUp1NW5IP3VATE83Pi1jVk5MKHA8ImZpYmpmaStXLyYiLkszW2wsSmFFWXJtZnUjZDtBXzwwbithWD8sVy0lL1AqOC8oXjdxIzktKWErSGhsIUZBcSw2QGkkXmJzO0xuKDs1cSRiNGYpM2tCRFAlQ15nLCpvK1AwTWZoYCxtQHBAWXFWaWcsKCxQYSo1aSxTOyxSKktfSGhbWCxkTS4sOTkvPnQ2cDlVViQnRXM8SlBwRVs6ZkFIRSxYblJoKmZEbDszRmtdWVdaQzdvPz8tQEtjcC4pYzgjOG0nKHNWLUpxSDV1Km4vT2RVYFo+bjFUV21KLSctLD9TVlc2QkBNX1hMIVJFa0tBcC44aStAaVMjTFVDUlUsaFFudGlGdEhZWVM4TDslWiwqOkY/WkNMXCt1XVJtJi5hPj5vdTVmQlZSOWVfWjFPbi5BJiEzYUBIWGRqSEhXWihAVGdNVFJkXiduNzc4Oi9pZSQsZHIiPGlCYHNadGRSUTZaPG0jKXJKSFVPcC0pLXNjMU8paTgkRjVtOXQ6aCYjJlE+N10+Jm9vXkUkanNfJzImNUsiS3NOZ1ZJOFlQNW9bVWtxUzlCVzFLXGArLUtFTSJ0KkhvPVBMVihGVFwoWSpOTiRtWXQ/PUNeXD1QLE5ZWXFEJyRAa1JfJm5fQEFyQ3FlK3RSQmE8SWs9cDgrMCNmJFc/UiZwTk4uZTI8QzZcdEQlLDUhSk5zJyw9JiJWSEBDKXNBJj5OcG9dR2JAIjdDMWYsIT0uP1k0SVZPWDFjZl1wbSMyZ0c8PkBCUCNLNHAnQEk5P0A3J2JrT1tdRVwzUScvXy5yLm1nPExlI01bJVJdcGBwUEBGZytaWXA4TC88PHFbNDskJVZQKW5ScVEmSyleUTExL10qWidAYzdLPm9fRk5OXExTPix1ImlEKDc+SUBIMGkqcWgqLnAmbXVEQkJgQGImVDFcYFpodCpDLFotIiRfVmcvXWw4KFNUPkZGT2FUPktdQ1EqMkxoLlswWnRdRFlLbTonRS42LThALz1qPnRrQSZuM3U+cVpOUEMoV0FlZGo/QS51bXFBMVo6MnFjJSczcWFFLEE2PiJqWDFtKyp0SXNUI11oMDwoYmFnM2FZPklCMTYkKGFVSVVrTCxpNmxjZSFAT1VuZDEmSWpMaFJpKTUuPlgldDRYISlscTNBQlokNk0zU3M2LzZhLDgrOzNxKj4rcUMjT2A+aGV1KkI2NWBSN2ZRKEglQzY5UllsQlUlOnIzW01Nb0guTiU3QlMscFhlJU9CX09pNEV1IktRIilgO2o9Ti5EI2FxX0kzImRGPFUnRi5Ra1IzNiEvUWhsZClFWiZELkheRzRbIVkpJilwSEgsI1JNKF40XWkxUy9zPE0+ZFVDMyUoPDtmKWM7SEpBPTViQz9lRm1sKDpTWUAuOnNYLF9ZIlBybmY7cSNrcTNDOU9yRk8+PURrdD5ba2IjQERdZEFJLDc2KzNQLz5iTyU3W1NDOG4mQiEyJzMtVGZWbipGISFtQ29yTXRpIz9uL2tuIWxXczJxZWRVRDQ9PDNxWyFwYypRVyhMblk8RWJWIy83Zy91YFRTTlpjP1dCY14uPjQ0Oy4kVmZgY1VldXBVMiVbVydqYTkmPSVlKkBITnMyOzYqYFA4ZmE2I1EvSE4mKkxFJUxBTkZWS0BxLmZ1UCIyLkc8JV4uVEhnOWdYNz5aWyNWJStFRFFIUjhUYWtXdCZHLlBRQjo6biZhNXFxJ2lib3JxNjk/Ki8ubihNRFNXJSxEJzkydXJfbjchYFFaOTwxTFcsJXRqWSVBRltMXTlXYFNyaj5YLl1kPmVfPUNLaF9iPVtQS1BKKHA/Uz9bYTFuWTtXN2VqdXQtYkwqLSFaUysiZXQ2UW81IWRdaD9lOzdBVTAqKExeVC1yOShGc3VtLFhRPW5HMkIrZ2dcMD1uL3VBSFs+TmBuLD86Oi8pQCckO2snOGEkNWo/WTQiRmFGNiJNQCNjTUNcSERXWElqaihYWl07SklBSUBpZDliQVlFby1NKVk1V10+Mi01JkteMzJGUy4oLldwJUk2Xm1vRGRCUih1RitscWoyZjpjI0NSMjFvWWQwMmYtOCZfUDMoQHJoKC9nZT9McUVwWnNNR2ApYElKbWtOVilxc0RSJXFtPXRrIS0kRSQ0OFQvNUlkX2AkV3FYZkBMKW1yb1tAdWFlTC1xKDY6L0toK01pTDFvWzJuKFNDM2RMLVxfSypBSzdIOCQ/OEp0Pj89OjkjNmhfaCM5b1dtPGhrVUg2RCw2UyZGWm5xb1wmM0JTTkxZLi9IUGcjJ2Vfa21Gb3NKI2ZhUUc1MmdBPTw2XVpVYEAlVU9fP2E2Mmk6I2stSlMzXigiTltzUXQ3SmJyJEpgZENYREtkdEdVP1J0bEskLEtMQ2JFV3IpJWBPOk1hdG1WciMrPjRCaShGVmopb1QoXSVLV1xUTm4kRD1WXT1VYiZxMipuOl5gK1tsP0olUFxTQjo8MjhUclFgRGRhTkdzNTgnTDJKJVtDdSNyT2tYUjArOGJgWVZRQW1ucj5HcWg5WjQ3QkQiI1BNMU1afj5lbmRzdHJlYW0KZW5kb2JqCjMwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI2NzQKPj4Kc3RyZWFtCkdiIi8pPkJBTGgoNFEiXTMsYUdJNWdmT24ycltLI2AmOEpQLWZsaG0xbm05bixyTzAtMTtqK2Y0bCRgOzI/cSdYZjwyNzNcNzFRTGgxcChJXjJxKytSLnQxVWhmMC5xQmE+ZVUvWzAlLjo7Q2xaKFBfKmwxLUdAJ15vQ0s0W2MuImklQSojLFRrQ3NIJUErUDlrVzUiOzdjXiUpVypaVUFHNj9kUEswakRfSTtmOztuMnJoRFZsaSI1YW1USjM0cW5lYmpkS0FVXWQ9STk9Rk1MPE4nXDRwXDEjYzNecV89S2wuPHNYTkNGcnRGJC8hLUAhLS9Haz8zOT9fWjpfZiVVbyw/TDssNiFKKUpYXz1jUUcobmx1XiVUcmRPdWRKb2VvX1A9NktXNVZtTldqYUQnOyQpKjE9dS4vWSdDWUlUTmhcaFRnNVpaNVlxMVVAYzM8MEhFZCVlNVtOMy5CUUpFM0crSnAic0U/X0I0R3EnSnBFXz5DalEpMVBsL1MlYjpQX2FeZlFEWEQ6PigxKnU3YzRxUTc3LURVZUZzVi5WP0Fja1VpWCZCS1FlUzhhMV9KMlZxS25iN2hDaF5cdXQ9TyRDTylSMThQJTJUW04/Z1ElUyE4Mj8kTDQpPDI5cFI0TEE/SjNLV3UiSFspbzR1Yi04SlE8bUJuJjtARlVJTT5YaiMpNkZidS1VNTQ1P14wRHNzVSNxaGUiOyY9dEhyQj1wY24uPlcpNzgzczUkNUdBZ0dZYEQ8YmFZUTZbUzBGIWpnQCI2b0wxcGpQTkhhUl9XLSlBXUprRnRjIjZDM0EkNDFkOmgnMzE9PihCOXBOJWQ8bTczUTgnNkJiK2psSzF1NTtbSTUlR2ZKQW1hVkopJHBsODN0OzI6a1E5Pms9MDNDOWJqK1VtOm4nX01mKCJbIT4+ZVxcXkJtMnU5YmhQZCs3SEEzR2JJWilWVjVQLmcnaVJqSVo3dDZUSnFgYjlsTmN1JzIoPktzSVpMNEJNUktRVV4tcjs9TClqOkgkIl9hZTFFLkpnTCpARjctcWxZP1txclVgbCZxblokTktYdTZWZkslciRXXWwoaUlAQDEyWDkoSUAtUDJDQCZVJ1EmWklFUC9qbWwyUkxYWHEoJzcockpcRllgTkUyMjtOaDNvN3EkOD0rTkwpXD9PUVtXbUw9bzs6IlMiZGdIOytAVWpuWT9fU01oLmknYEVwaElpVEE3VFpTYDw2SD9EV1hFWGc+QF9wVC08I09oIz4xbFlmJDU8IVxLZHM7XlxDUlJjJUhtUEErNSliW0RXajI0aEoyXUFmaVlcVjM7IlYnKDJvbU1EXSl1PlZYPD9dcmhaKiZlVWY/UmY1KHVyPDlyWEw9PixGK18+TklmcyhXS3NccE08a2BDVEhmWCFIN3IkcjpEIzdbW18yLjlVKXBCcGlOVDE1X0spXmwxJ0BAdUxdPUVZJ05cWG9fcl1ZU3M4bE5BMkRCNEgyY0NxbzJBazphPl9WOW1gOU82PCsoS0AvKyVGZykodGszbiFdcFpmcS9fZEMzcy5JO1M5NVM9cjctcVlSN3RQKSddPjcyTWAhJ1xeITpVKik2WSRmZjMzQjlLIUctXzEwPVU9RCJFXS5SSXQqKSJTX0txb2heTjQnSlUvR1YmZT5gQyRNbDFsZ1tuT2VBMmQkaEIxUnVfSFZYKihOWmxjMi0sLDUra2soQigySmlxJFA4WFlzOVUtYUc8LFdGWzh1WEVMVUMrMz4kdEApXCVQXzxRVmZeVzZiQzZIYE1kUUxaZFBsS2QqNihnTEFYIyskOkhhdFhuPTFOQmM3ZkQjUyQhOT5kWFcoTVc9aVxqNSxrQSszc2BQPVpCZSFbJC1NIjhlVm00JmNLRXBaQzhFZVUudGMwO0BSWz9rV18+LEo5MGw+M2A6bSRzVlxNNExAaGxFJ01oR21AKEw9M3MyMkVINChQXEpqNy5fc2pdK2o1Zy45alFfJiQlXUVXZjs+T15JRlk2QFRNUFpxTDBucmFrS2tkc15xLCIxODU4MScuamdYVnJPLVVraldSXlMiZV9iJzk0bVZLPUllc1MzTTJhc3U6RW5nZXBDVk9sIStKXWNwaUpxWmpzMj1BNUhrdTNebDZPQyIiQ1FoYkFKTUYtPiFSTWxzJSpbQls/XEk8RTZfMThKSCchajk0YEctbTpdYSZsKlFnOlUyVCQqLlJgZS5dVU9kSXRnb3VZW10jLTlqLF1MMGJqY0VBRloqP3MoYU8xN3ApPmIyWiYzRClHam1vV3NbXl84cEhWNjghSzVuPFNrW0YoaE8pPENzJ2pOPW1UJCdcQygzIjE/dFY1ai9RJXIzZjErZ09nI187QV9AcFtbJUtEa2gpNTVPZkhqSCckLF5xLFdzPE0tKj5PISNrL1poPkVdU3JGbjlfNXUwUzdpYmw5XGpbWDghUWJSajpEOTBXb105ISxcL1shQ0UqK1JiOSpMZD1GZ3IvNlBqMyohKyZdIUxZRWlHQWtjLWpTYkNockVITiRgZzYrYWMkUywxW0lqWkwiYDQyb04xLGVtRjtvMkBcNGRmbkI7RDJYJ1Y5KEcqdTtaNmxIcEFhcERyMitDMCtiN2YjJ24uPT08XVQ+Wj9cciFMXlg6IysvJ0UyYDIrdVo7PUltPFNkKmI1JlcwVEk7cW0uKmFgW09BKWdVUzg2RlMzI2xZb1svL19vRWMmRU1yPTgrS3I3UXM8JFlAOnEsOzlgPWxxRjhHYiNqNDchMGJwJXRANEZgdGJxTlJjYUt1dWplcUM5IU8+LlNhL0FCX1c7SzthNUBnc3Q1W3VOPHMydSpEVEEqNUtCTnRWRUEpdE82TykzXXBKM1wuTGlUbyleaVorPUJYQ3AvYU9hXStdWllYbHNlIS8wcFQ2TmNzU1VkRG1OVTBYcTlmak9XN2AiTDQ/S1JoQ2lzNj4hLEFPJlhYPEFTYHRfOFtfK0ZxSXRHTkpvaWZUdFArX2RFb3JNZHVuR0tXRiRBQUNXTjQycypGdGtmXjxaIkZANyVcY0JBNG0xO1BZM0Esck1vVj47bStoWkJzZXMmWz1FaFoiW1czO1BTT1J1ODo2KjAlPVQzb0xvYFhyMSlDJTY2JHFXJkRqWltMTmVvP25KITJyWSRBNDJrS2NLZGlMJiEsOkc/JSZZQWMkSltQMk0mNEQ3Y1VLUDovLUxnKz5VJTZqJVZTOmJqbXFUO0NMQChcTVc4PV11Pm46JF1fbGspb1JubT5FVy9fM1pnVFhDMjpfck1JKWs7RUQmLFRAbTQ4TF9GS3UjM2MqU2UpPj5YdC1YUkJaTVlMdHVfT2R0ODdEZDFgM2tuJG1qTzpQLk5yYydSSVNRRklgYy9FWSk3JVtvWVhYI0JDKDNPVVkuWlNNajRaWjJcalx1MzNTNjBEUDtaNFVRVkwvaVpoTUNTPy5qS3BYXipyXExPSFVwU188UmJwZ1ZJX2ZjK1BGJW9tX1ZhTCxaSzcyZCZrJDNJLWNmSDZuSEJvK0ZHQnM0Li90VCY+azhWWzE8Y0glRz0tKmVjfj5lbmRzdHJlYW0KZW5kb2JqCjMxIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDE3OTQKPj4Kc3RyZWFtCkdhdWBTPyRHIV4mOk1tLlIoIkFJRSVLXTU4KUtodVVlLDZuLjtfbCtpQzFRaVcjMUgjIllLYic4LGBqTEtTMk1FJzAnQW1ROEcwcEc9R1g6RCNCSVVJbG1ycSpRI28lIUNDNWkhNXU5TSkidW04R2tCO29XQ0FZaG5qNDYtbjRAIWtiXVt0STUuNjoxcVItV3AqRGhNTzMmSSpFVjBIdS5cLGlqZCs6T29xTkQuLipdLUZwaSU+V0Y7bUQ6IiUwaDVMP1g+Q01LYDo0a1A0O0ooTCJjSV1WRz9NPFxCZnM0I2stdWduVE5LWiRDUyJlOGMiPzlvcSZJPEFhN2Q6YUkjS1xdY0N1QT0uLnVRc2JNYDxiLmRIXXBUX25FVTE0bT9vbF9wMTBIdFFkWDFPZFRsP0s6S0VqamliW2RFMUlYUWVPNDkkT0NSOVFUdWhjIlptVl45UmtOKSpvIkkoZ0k6bCJgX3UmdDdrTWNWJ1Vbb3Uic0ZDWyM4KzovY2g3SF4sc0knWyVMJ1skJSRKUkghbzVUNTZcQnI+KmonOzRAPVgoYWYvNnVmUksyKmlAISs9KGEkajRpNT1AalVwN141aiFtPSk8LGNHTjZRXz86RDxGMjNUWlhqSzFHMG1fSCouYm9cVS1aZzpsanRzYihtZEE7SSshJGIoMlY2L0Q4W0FfL0khcTprQT0+YDk6ZERFa2A+RSNwY1QlYCFecyU3aV0qNk0lNVAtY1c9PzpcJD5MYTQlW1MoJjlTNiNbTkQiNEI8RWFFOlhbRUBnZ1U6cyRuMjA5IVpVZWxdZFVLcGUpOi1sQW1Ma1lDTm5ZXU9HUkNyN2NjL25fYEU0Y0xUInBrLy8hOTAjMXBkZTJQUEJWPWNQckhIKGJDL1UzLlw3MU02Nk9BOFBaLSQqWT8pWS5cI1A4Jzl1PFgsSEAvIjw4J0VJaydFR20xN2RlJ1o9MnMkR143T100SD89RUI5ZmU/OylrK2VDZVtwMHEwT0I7UT8wMjQsXGtQZSo9cDE3JmJmRW9PKm1SZFIrO0xmbDJFc3IjOmU+cjNQTS5RJUxXXXA+Iy1rJDg6TzBycTZVVWs3LkBRaHBxRG5BKS9qbHRBRCNgbWYyIS41OEBfaEYiWjZdRFI/IzVmL2hyPVNUWCcwMnBFSjU5PyJPYVZgLSFHRkVddDpCRE5haWMscjtcYT5idFY3QmI8cVxjM3AmYWk7c2dYLnI6Mks9OTFnUmtGXjc9RlNvc15XUVFqWDFOMCZgcUhlXUErLzIrL28+Ok4uSSV0V1lYNnFLczNvcD1lLWlfakxdWl5laiplQTZeY001OzAqI2w9WC88NSEubWg4UWE7UU0/KDBFTDJpWW5OZ2w2PiRYKVJdS2xUWy1iTiJlJ1VlMChuTEdVL2ZPXlxfa1tkZyI/NFY5T2JeSCJWNVEoW0IwbnFxTGsqTmhdWi1qJzYjJ287UkQiPmI1J29aOzU6RE46L01dPys5WyI7bi1HVihjcUdobj84OyZiWHBJYF1HZ1tRMj9QRmM1PTpCY2ZPUSJzRlkpbmNBJi8vXG1vYjR0KmNOLkFndHFNQ1hJVi8yIUdPXnEyKC4mV3QyPVgvbzNrNTsrIVdhcylWOzMuRDJFdGQnJy8wR2w1KSZuP0gxOVhHTEpqUERPJHNEXFk5MkdsdUxLMCZza0wmXFJJSFNEYUddRFZUb2EyOWI8YSsrNGFAST4mSGYtWTgiVzc+LGlQVGAuQzg8akFHamBvanAkQiQ0WWx1NExDZUFjLUEnOFs7S2JBOGNcXlwxX1JdWFVaRlFRVU9vYVgnLGxwWiUuU19gWCJvZyM1SjE4bmkjTmBddDQ4dSZBQy0/byRbJnVKUi5lYWZtaDYsXGNQLGtnK0xTIkgnJ1l1dCR1LS8rY2VgPCxvSms8MWY9UzUhbWA5YTAtLU5dLFBERjYlVS8zQW9pZzR1bFcoVC9cI3BnJCIpYDJMYFhrWXFbY3UyL1Y2akpFIXNGRGo/PHIrJ09WNFFFbWE7cEExXmZrMmkxRTpIPytXZVAoMD1iMFhOdWJxSU1VM2NUbj89L0dNWychVyRuUVdpS0tKUEBfMlVCM2duWnU1YFJScU5ZKFI8Kk8vXVMkMWU+a2RcRmtaNjVxSnNcaUZWTEtWa1onSkxDKWY/Tzk0NUsqMUw6PlI+byxfLmNeJDsyLVIhW2QvQy1SPCZPbiI9VTw4YkptTztlSW9SPClicGldc3MiQkJcaURjYF1wRWBYJFE5aV1HWD0+YE1fO0xMWW1KXEpVQlRBVS4vKz9UQ2ZHLWxiT1I+NTVNYV0uJDpLLCtcNSFOQTwyUnI6YVNVKVs6OjUsaVAmXyFNOVcnNigmcSYwYjk8RCJgIU5UVUF+PmVuZHN0cmVhbQplbmRvYmoKMzIgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjk0Nwo+PgpzdHJlYW0KR2IiL2k9XWFBISZxSm04KCVqRDdcT091XDQ7cV5xX3VYPiphbCs0RylRVSwoYUhFOyVPNj4tUEM4blYuPTtEYjpBMCooPSJzXD5ZV3FvWTpGXUFfT0FHZjZGSW5vLywtU0JkLzthPTNySTA8ISpGRHNgKEY6V2c/LXQ5J1E4dUFARSQ8WGtsZm5RVCdncWhVJScvWlBTbkRjY1NBQjJbdDhfNWdnWlRxRF5oMyhLZ0IqWUE3V1UpbXBGMG40Ok1qclhEckovOzRBOWQzQnAuJGVYU2RpYFhYMjQ5MmghYTIjYV9ncS9VMF9gOz9ka11pKk5JNk1icilLckMqYztMKiljbDBbVWQ6YW5XVl8sVG4uMVhjKTM6TTFrSGxCaT1EPE9BQ1lPSWwwJlFZJ05qQXBUMz03NmNPW25qJVdmdWs4JFshUGBlc2dEWGdeNmsqVXI+Pz86RSRaWic+RTdZQVkhPmA5bEhCcWNFMWc6QD5wMl00bSU6PWQhOW5RM2suNnA1RTJmayVkbjwnbS5dXzFqaC0hTjc9IVNqLkMickJxJFRAbS0nPVlwUVRMbk1kOG9Sbm4nPGk9LElCLzlcSGBJLWQoXlQuQVwwJFwqTiRcbUBfWUxHTDw3cGQrR0tvQnFfZTNRZV9eUVgiKEgwYEUjXVokXTsnVGVANTlDKmk7b0BFdS5rR04sJi11S3N1MDZWXVVxNVAqLkBDQEc1XF9gXzhmWS0uc3U6OG1ucnQ7YXVAXFs8XUskQnAqQSRbPVdqJGFsXVJrQU9xUVczUnVXQ2JhWyJXKkhGP00+YFoxNTRnTEAxaiNkWWk4QmVYXCxBKUZjJnRjclUnJF8rU2xHNG08cUNTSDdccUs6Yz9day1kcTFsbHQhRDEtK1g7VnBlL0gucCknREstOldeZnQ5Ji4xJW5gaDpIRV1ySU5VL0ZRJXNaJlNaZi1DZy8/PU8iLWo3Yz5bOjtxXzhOJ0tpKUpOISdQMT1cLUE9K1VfcCdIbio2MWlMXWswJDkwLShWXFhzOFQiSGooO18mOk1VW088ZWBKaltdZl0nNHBUTWVBXjhxJFdqS2dzLGxUMC9XO3A8PyVdU1RFMGQuYjttPUZKW1YzLFk+PmZoLE1aQHB1aWJaXk9XTzlna0BvYFMmRmNpLCxCLUpxdWQqOzpVPVRoQTp0Ll5gW28xWm4qaC1pTGZRR2tWKGlCTD01WVhtJXQjOWBuPGxKJSNJcWdxJzBNREEhO2JIL0tkPS9tbEc/TiNqZDdCLzlcMUtNPzgpWnAqMFhCMztLcCtAJ04rM0phUHRhKlVrPWVzSSJIIk1kaitdbyVpLUViKSw1RTJOPzAwVTk9ViJbI2wuaUpgaiw2R1trJi0qNkJANj8jNVJpSiwwSChPUW4vQmQ9TVByXGk2aF9lR3FIOyRVKkJkRzslUVFfczFcXHU8PG0qSUxyZDQhMG9AWi5gVnElUDo8KnMxWUppLEdjUW0nVWBlQVJZLkAmNys3XVo7dW1sNjdlKCtcdFFHXEE5ODkqNUpxOEpfcG1IUTQ/WiRvKmhiYlY5NnU+dDooaSleXkpuS1opWD5SQj4hP2ZaN2M/NCw5KFZcS0VWcF9qO25bZl51LW5cZU10KFZLOCdKImNqXU0sa1BkNWwvXCk+XzMwSWYmXU9Wb2oxUCNKb2okclU/NSJqWXJCUlpCJm1JLmsjPjUyWElqaHJeUTQwamNiNXVdalFPPFlSKFddVjQ+Um5oaj9kIkZjTkA+ZmEsXGEpIUZhW01zbiZQbVtgWG9uZEw5TzNfJWNMdFZLSSgpSyNWVzUlRC9FL0paNVFXbGJpImlMT00sN1s+b1I0VGZqTkFYa1xDc3RbL29QUmU1QUZOUVxCZCspbGVmN1YudUhRJGg8Y1BVKXFvW101UmQ3PzxyZlU/ZWE5UVxubDUlLnF1SClcJV1vJCo9bW9YUzZdS29fVk9sOkkoPmZYaS9bOTtSbGQoREFxY290QkVxXjxIdGA+aihJbT1IOyhUZzslKUhTcklzb1EuKThXU3BrSTtSbikhYEUlPWAyR1omcjFGWWVfQ2hTPlJQPTYzJSdVZlxOXi9OQF5uNk1hNllZVD9xTCxqYiFNSzgvNlA1aS45X2ZJRiR0V1IrYj04RS1TLFVVLSczaUk3bi8rRyxaLD1NY2pzMWg4JlMmZjdmaHI+K0ZvUikiXnUtOmlFcERpQFxTWEMtQ3NiUyE3Ty09I18yRzsuX1BuXEInb1h0aF1wPjA+VjRsaV9tcCMzTiFoPjJAUUhWWWpHQUEvUCRlYExNYlNWJ1Y3SnApWlhdTVE0TztGaVxdL2t1a3A8WWYwTkBeKF9gN0NzPWliIi8nOVgrbjoxSGFWPUo+SVc5Mz4jUkUxXWA8Q2w3LHFAZS4vXVZFTWorY1JUWCprVVxhIixVQ2hkSV1RPVRSX1hfZU9cSU03SUw/VjxybG04YEBIRUNQMSJMZEspSy5DVDkwSilObUJDLSMmK14zUjdkTkZaIW1LZVQoP0IxWCddUEZBaStuKGYydWY+MDdAcV1eOjE7S0AlMDRuYzAoU0gyaTZtLT5wdUZMYyEpdFA2UiYoWCo2b11JYlpSYzU2bT50aWgxcmRkKm11TUc8NiVoPTFsOjI0JT1bWF0xVVxjOEJePytqWVIuamopUGQlVl5aJDImPXFoMCI0ay9TPEI6WydZSzBrNiRPSU1sVzQ3ZGxdWCUoLixqTXNaJ2NsJThOJFNjbE5KTHVuKDxZK2NhPlBfQ2teJzpRUTshSW1cRm1AOytZRyZRUilbdTkzaSNqc1FEZ2pdLlo9TTVIUkYtamtwclxcVHRycC0wVXFtdHMlOCpNM2lCaFBGXk8lbiY2YE44NDVONWRIZyM1VFVGWHJEKU1CU3R0aSdYbVlZOWEvIzFndXQ5dUAvS0pPYzI4VE9rQE5oc2BEY1VPLD8pUD00TjgmR0NMcjMlKlltdDArKCJHZEZeL1U9XmFUKEFNcWQpLjwidT9lPWdaKnVEPEElMEokczpGbTZ0KFtZMGxLM28lKkAyaFVVXHVGOWUwUVhtZDtdSnEiJDc2PkdFMUtJc2o1aUM7IjBjY0AiNjBXL1JNJHIiJGItOzBYTUkuKjxZXW47XGBaazslJGxqTkVGMDVzLXQrOzw/KCwlUVwhUikrMzA9ODJGVkk6cHIqKVFpUytxKSs7NE9PdWgjKlNRbV5eVGNCWjljLFktNDpiNl9UPV1yLDVoQlxBV1NINWYza2Ajb0NHPS5iV1tybnJOJGJPTUhgaDVhWyQiaUBxRDYlNiNfLi9RXFZacl9BakY2amBmVF4mYkwkPCo4JFpjXmc0a3E4cEE8UV0oRExwbzE/N2NlM0lidFtsQ3FAOU0zUkdJP1xOPFRARSFcMy1AWWlQQHVZXGZRIi5yKWtkYlFwPl0mbD1lSXNuOWdyZi9la091K0hLQlpHLFlrKCVcR3U2NGoyMnBQUmsnYUspVSlxcTU9bjUoSHBWRyIxRWtMVWdGZW0qRWpbYVorRClkOUc+KSgvKkkqSEtnSEVFMytMXlUxUz5hSkNsJ2ZuW3FsITk8WyRNVzhHNidlKnQ8Q1VzWT4/MyVNZiM4XlA+YFYpQ2gwcjM9JTUtSHVcMz5PQGY2P1FYSzVccDFjYi9XMCYnYEg5bzlEcnFFX3BhSVw5QkxbR2NCMnUtIVBTIi4rT0FTcWZndFlxZ1QmRkUuMy5aM2FDRUU+RWBhMkw0Xk9UayhUIkxnVVRtKiJJOCRmJHEmIWo3Y1FUMFpzMixaUmVqRWlVP0liTEJraFg+b0whI1s3aSlraEtJSyRpS1ZfUUQrYjxlOUhaaU0mTUQzTTNEXSRraXJtbGAibUctaTNLZjVWKF1NcyFqX11uTlxMclotQis8OjskQ2FnYzJ+PmVuZHN0cmVhbQplbmRvYmoKMzMgMCBvYmoKPDwKL0ZpbHRlciBbIC9BU0NJSTg1RGVjb2RlIC9GbGF0ZURlY29kZSBdIC9MZW5ndGggMjgzNQo+PgpzdHJlYW0KR2F1YFU9XjBXUSZxL3FFZUBhImU0JzU/cT02QFZYLHBcUVVTMygqP2I9Yz9TbUNwWVYraidOTW4pb29cYkA5dVMtOHVTPltiT00tVmxUKV4+RUZnZDs+aE5cTF5qW15xRiRFYUJKOmRsPVdTJHRsJDBGVl0taiY4SlJca2cnKzUuMWNcZCwpX24qTjdjVkFGSjQ1a0EvTVg8Qz9LQjdCXUUncHAhaS5aPj5xLigiJjdCNlk9Y18sblgrZmMwXHI7RyspXztPXD8uSjU+WUlKbkVfTT9cUldpJj1eJmI4U0tHPTdWIjI0bDUkJUdadHNDPC8rU24oMyhKPFo6IUItLC50ND0vcCpsZTVxXlYxMU8yUUFWcERtblE/anFtKVgrOVRZIiclTSpCYU5XbkdAWzotU0EzaGRWPU9UR3NRNzg7Jm5PPFRyVV08TE9uUiFePzpbSkcuMWdzNygnL2Q0bjpfVUVibUQpKnBoL2VOSVFSOTVubDpULDUtWnEiMHMsIic9RmxHa1A4KmlGR0MwQkAjIz8vQFApMUM8c2VhLVpDcGZNTVtHJVA4Rms/QUBcWTJdTkAzOkxXYWEpRFchWGlLJClHalQka1ptIU81cDRuKTYobnFsSEJpcl8sKDhgNDd1RGItKFVHJHE8OEE+KSM/TltyTi5Oa2tHUG5PWVFFLVguPWlgIlI7I2FPUTwmZyQ8ZiI4bzZDIypUbiwhLDMzYFgvbj01LURgZXQjQCExc0Faa29TMHJpVl9YVF8uZDhMbSI6aGB0LEBFaS0jZDY1T0c0WzIqWEREaEs0bzlJcXJjY0JoKi5OclY6T1VWQXJNR2FyL0VlJ3NdVjFBbHJiOmlEYmZfRk0pKldCJ1kpcVlJPjVUaDNvVTxMI1gjMiQtJVZYdUgpM2FlZWRpNzgyTDFXPnVdVSlqW0NzJ2FmMkkjWShwOSpPOkNDY0U4VGZYaHRCJWFwaWhBSkpOQFwtQkgpQlNgXFk3OVFiSEFnbjBKdV4/YGVaIWhVOTdQPUZBdWM6KmIkTyZxRCF1Q10+JWVtQVBMPC1pbFZJdE9EWDA6KGpfVGojYy0xVnMxSVgzJWE7IlpNNjtPSWlUcC87IjAvcD5tUiNNUGhTQixfUDk6TFc6TjZoMTBVbVtgbCpGITBWPkdtL1IqNjBoZF9qYipiKEwoXW5RQ0ptSE8vW2A9ZjRMVU1OPl1GYmdoJz4/PSZiPUttMG1qPG9QLGpzMidOPm8kM2thVnMyOEUtPUI8RHAwV25HX2w4dDlbTTk+R2VELi1cb0lxUXU5UmJaTU8kbTVaQ09sVSZNcy1NM0piJSplZFtXYDVDPE9JbzcxZy1XLWxuWSJHMms6dCwubT4wQE8kLCIuZTs3R2ZNLEYuOklNJ2RxLzBETjlhV1AycilUW3Q1OjBQcksqM15ONENqLjRMVkVEMklqWHBeZkZFR1JuXEQzNDc3PF87KEtSbD0vN2UhYykhKEgpW2krWTQwNGc7dDJSSCREa21qdUVjNDAwJCwqU1E6NkgmaDRCVzo+LTBZU21iV1c1N0hfcDBmdVxBSz9eJCpJQlRpcDEhYiI3LChvWUQ7ZU8nNGZrVVVuXloxW2EyKHBZUy1FVnVZTFpXV2hubHBgSHVhbzM1a1xkcyd1SjJyODhFbD5nWiwzIzZwMms5NWRlY248YW1mQXEjND0ucW5QdFlucz5ZM3ItI1hAbFAnPFcjUSY0SG1aV00pRkNBJ2leWGE0JlBWIWZNSSpbVEZpVmBQa1hvOkszJC85ZC48aF4+a1pFVHFZM0oucEJSbWNQOFRlKiZEN1IwRDEub2tUMiknJ2lKaztUQ2wlW1xjayRCK2I1TXJHMU8qTStqSkNqMiQrTHUnL0NdSHJmOicoL04lXU09W3A7SClsTjRsJT5RZSRWa2ZrWlU4RT5OLDwiPmkzWkFVO1FlPyFrRmhRUy0uTks5ISQ/Vz8/OkUzWTonZUlnRmZaaVNALUlPLCcmLG1PQjYnMiJNXXNUbEsuc2VRRUluOWJKWC09b2xYVEBLWDovcEQpYHUyO2FqVUk8SCFgQmU5RHI5XHNTcionLUspNjwsTGpuPHUpNj1lc2c8bmxENWIzY3U/IXE3SzxZN2A6P1w3LnFHcGdJOz1iXTMmZS9ONlA0NUBgVksyIm9XdFdsZExeKG8uP2U7K0hJOiZvIyZPNzIsM3M0RzpnVG82Skw/KTM6L1Q9TjcySFRaSUdbIUQwZkx1Xl8nQ3Urb3BPJG1NLC9adU8uIitRcWsrcUo9M2JsVEVub0piWzpvOnVdNmxcYk1dJTxgU15LQ1oyQC4yLS8zUlYxY3N1QCYwcEJDaj03Xk1aRXMtNm8jTnVIWzkmXnQwRWBNVnBKXDRnUzgjNV1pVUFYZmVwK3E/MEsyKilGLkxGMDVZMmJGIUFAbGEqRT8yW1NnN0FjIkYhYTw4PmpDO1RBRkRlNDI5bTdQOl1WJ3VHbWZmYFVZW1tqY3JqPVxpXTxvdTooLCdgXEI4cW9pIWcsWjpXYiNEPGpaZC40QT4zK2NdOCNZYFUoK2FbcllROEMnWEcySyFLUiFCJylpI0VaQzIjLz8hLnU1ZFRZW25QWiNSTj1cIytkQl1vVSc1Y2wtIUByOTY5K0dNc2k8Wz0jVkJRKj1lPElVbTxjRm91YFxuNWYpT1IhL0BULllSY3BAaXVXVzsyOlJoOi1iL0wpNmRRRVpzOjRXS0VNLl9FLlQ8Qj82VW9zYTt1ciR1UjxxQkA8LVdhJj4kPG0hR006SWZWcysjUzdITVRjbz9JQUdzaCQ3X1xgKGU9X0wnRmYyYSFDKm9HJmNlVSUwISRFQ0lvJVRzbT8qcTc3VDxZJmFUV2tGYEFyMzIkWCF0O1RJdUUwbkAtSzNxY1xyb01yb2BRZ1BhcHIvQzxqKj9LVkVVMTxwLUxOSjklbylKSVpBSlVRVFkqJEA2bzslIk47QXIkLXJxIy9iNXFuIktBRzBQVVxgLS1vKEhiZytHUSktQzw5UE9RS0ZaXDJHRzs/Oj86LmIrXF5SQyldSjE/WVErS01RUkdGMyZBMCEhUkFnZlhubDVhM1wyJUo3LjEoOTshQko1I0NDRyltTE5hKXRZJTImVTA1bkYhKUkuWT46ZzZmLCMlbWRucW1BczE+UlxqTGBBSGlYJmNLIldYbC0vNT8hPEpZb2lWRywiQ180WFFGYUpubzBUWl9AM2VecUIjOVstTmgzVldxRWleSTddPDxPPG4+RXJjYFpLYGs9PU9qV1RGVltyO2BnRFEsWjtQMFFHLlpVL1RdIkdZWCc+KCkqQ0hhWHBAYF9xPkJRWHEraEtpKnBfST9zWXF0TDBOVHJFTmJFanFsKGdGXWYjMzxoTC9ITTtjMnM+WGlZZFQ9alFUKHUhamR0VC8mL1tAbF0zZF8+PG1eS2RTJWwiK1NnQm9BSEU1LCkvalQxWWwsMEZqJixlZi8lZF5aO0s1XkRIS1xoNFRwQClzWSVxIyJDPy49PUUjY29OIVhUM2ZoQCQxVSw0VERcNTBYO2xVSU8qRy8qVkkxcGkzTkNbbk4hLmg0WmJebWhQPiMmQ1RwbWNFVClON05oVU9dZWwxKTBUTnNRJmhmZ2QlbXNOLGdZSGBBPlF1Lk5fY091cjsxaj9zYEFrIjdLcGstUWUzRHUxajgsXHQlJlM9XixSTSdzNHM1bldSYUJUdU5XNzE1LChSPD5Ka05CK0NjWDhGUCJJRWZcRjtFPF1JZlUmbS9KOH4+ZW5kc3RyZWFtCmVuZG9iagozNCAwIG9iago8PAovRmlsdGVyIFsgL0FTQ0lJODVEZWNvZGUgL0ZsYXRlRGVjb2RlIF0gL0xlbmd0aCAxNjEwCj4+CnN0cmVhbQpHYXRVMz8kRmFXJjpNbS5SKCFpKyZfPDpbbTBiOixdKkZlXCFjKytORipMUGwscidQREAqP2dXaHNYKlU5W2I5Z1xuTis1QmZwVi1iaFEmRSxrc2FlcE4tYDIxNUckLydJXFRdIyNsLTdxI28iN2RGU3V0PS9McVBSVj1uMyQtP14lY3UvTFRdKmppQSg0Nyw3U2BnSjhMXy0ocyJiYGE+LHExXEImTlpgaiVlUkQlJGstKmNUUyo5blFmZi9kKzNyakFsNkIhSmErJ15HSmMjbzo6QlJpcSNDTUZtaF9fI2ZWKkdaWWE9UDU9SkFEM0Y+TzZhRChkQ1pncEcjcSoyLCReMGlLSiY3cDFNI2NwVWpGLGo1OFQnYWdQTUlNQVIwY18sQC5gS0ZiaFlsTS0pW0xmQlFoZGh1SWtuQ1BNLlpoLTZLO1gkXD5jUiJdWCFcIThPTUE3NjkiLCZGcDslRUM/OitvbXFDVjU0QD1dSjpfWF9VTzVIZT5qciUuJDFkZSRdLi5XPS8yJz5KbydxWyhiODBlPyIlQ0I9bl0iJDAySSVkdE1jblBWJnQxajImdWwhTl9nYWMlYSRQSEMtZSxdQWtzWiEvU2p0Tz5MRFFYJVFnTltQPyMyZiJrTVRRSVtfM0g0Rk5SRC4/Y2xjPCM3Qi4rKzt1RClIc2xOJSRHNyRdamFNTCFTVClbVmI4RGAhcmhlOUtmbDAkKkxLIzhvSGdVSj0xMFNoWFlJbmNEZGVaPDxfLztHTT1iKi5gO09nPXVySGZENXBmRT91MnFtNUhZbGxXWk5LJG9DTTk+QV1eWEEtOVVDKCg1JGpDKUMyT20pVSdZTUxxcz5tOWlIW2dkJGJFNl1aLlEmRig6KEBwbClrVHFETGI8cSs0OU9hZWNtWil1KmxbRCNHUVpeZyZdMzlHO0ssPWk7U3VecjtIMWIiWVVcbV4hYjJXQEknPSYpRSxZXGFiM2JYMytnUllnaVJQWDJvSW1gTmg1LTJFXCRWa1hTXVleaGJUci4xPSlsYW5ZKzBzKFU2PC9KY2Q5RVFhX2glLm4xcV8+KlAyI1ZALWxEOCFaWjQrMytiSyJdPFthP241OSJlPlEoOGRBUSRGN0MzVlEhNlc3ZWhyImFqIykhczprVztZRlMyQURZUTlZKlVoQlJDM3VqcWpvIixLM1I/Q01xKUFmV3VCYywjQWRAQk9fKUNGTVUxZV1Vc0xpUThyImpbN2Y0TyxVWy1xUk84XCIjUnFPRidjIWxoSDtGNS10YFdtVFVjQTFzLC5mUTlvJVg/cUcvRjRGUmM/IlMvLiMtWjZrbC43L2FWNFYhVm9dQjwyWTJrYEBqXSQ2Py5yVWtwWEVcNzdxX0ZSPEpnXi9pRi0hW1xxXmVebyhuQyNtLztrOmFvXGdZZidEMUNYWkJNb2cnI0w7IytBI0Z0T2BRXE9eWi81ZydTN2VvLlQuYjBfYldGPTgzL0FKU0ZBbDArK1NUR1FmVGpFLyoscWkzR0lGTWZLLFFTTF9UNC1YMj9lclRBYFhWXWAxO20mZlFLMlxtKmw6KWdoSCNGJWVYV3IvI3M8Jz9hMT4mZTVLSS9EaXE9WlZHKWI0YS5FQ0RvcmApUUcuSFhwRWleY0NIRlBvOl50Sks4I2IyP1lYNUdJIi5TT2pVXG4vTENdTzVgKDI2TDcwciw7RXM3N25DdUBQOGxwXGdxbTE2O2BrPVYnJlkuUiQpL1MkVnRjK0tbSiw7Kmc9QEBII0dSLSRjNC9NZUBnOmNGTCNiN0JwLzBvOjg2MkdgPEQmNVBiUmI3IWk9UyYsUlspTVlLQEpJPTxeX2NxISRuampEcGNPcWopTWs/YzFDdF1ZMW5qVnU2S2cyXG5rQGx1Tl4lZ0I0Plw7XEMhZGNgKTBfSEAtMXQjTWJ0SWk6aTpOP0pqWTwmdEwxK3BkMU11LkxTYiojbjs2QVAmS0UjVWBgXWE6TiElXS0mMF9sX19OPmEqLCYvUio5VitFKltoalZRUVJUbEwlPSo2VFolLkZyZ0BAOlNEWlU4PCxvb2ZhUSVUTThhYWEwb0lhc01bTElwQmQjNktuKiM9QkoxM1NaaCI0a2RjOCs0W1cjNFpcIUsnak1ua1swZGstLjJ+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDM1CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTQyIDAwMDAwIG4gCjAwMDAwMDAyNDkgMDAwMDAgbiAKMDAwMDAwMDM2MSAwMDAwMCBuIAowMDAwMDAwNDc2IDAwMDAwIG4gCjAwMDAwMDA1NTMgMDAwMDAgbiAKMDAwMDAwMDYzNiAwMDAwMCBuIAowMDAwMDAwNzU1IDAwMDAwIG4gCjAwMDAwMDEyOTcgMDAwMDAgbiAKMDAwMDAwMTUwMiAwMDAwMCBuIAowMDAwMDAxNzA4IDAwMDAwIG4gCjAwMDAwMDE5MTQgMDAwMDAgbiAKMDAwMDAwMjEyMCAwMDAwMCBuIAowMDAwMDAyMzI2IDAwMDAwIG4gCjAwMDAwMDI1NjggMDAwMDAgbiAKMDAwMDAwMjgxMCAwMDAwMCBuIAowMDAwMDAzMDUyIDAwMDAwIG4gCjAwMDAwMDMyNTggMDAwMDAgbiAKMDAwMDAwMzQ2NCAwMDAwMCBuIAowMDAwMDAzNjcwIDAwMDAwIG4gCjAwMDAwMDM3NDAgMDAwMDAgbiAKMDAwMDAwNDA2OSAwMDAwMCBuIAowMDAwMDA0MjA5IDAwMDAwIG4gCjAwMDAwMzA0MDEgMDAwMDAgbiAKMDAwMDAzMjU5NSAwMDAwMCBuIAowMDAwMDM1MDQ3IDAwMDAwIG4gCjAwMDAwMzc1MjggMDAwMDAgbiAKMDAwMDA0MDA5OSAwMDAwMCBuIAowMDAwMDQyNTY3IDAwMDAwIG4gCjAwMDAwNDQ4NjMgMDAwMDAgbiAKMDAwMDA0NzYyOSAwMDAwMCBuIAowMDAwMDQ5NTE1IDAwMDAwIG4gCjAwMDAwNTI1NTQgMDAwMDAgbiAKMDAwMDA1NTQ4MSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw3ZjkyZmZmZWEwNjk2Zjc1MDRiODY5YTYwMGMwYzZkOD48N2Y5MmZmZmVhMDY5NmY3NTA0Yjg2OWE2MDBjMGM2ZDg+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDIxIDAgUgovUm9vdCAyMCAwIFIKL1NpemUgMzUKPj4Kc3RhcnR4cmVmCjU3MTgzCiUlRU9GCg==";
+
+  function closeModal() {
+    document.getElementById('payModal').style.display = 'none';
+  }
+  document.getElementById('payModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function formatCard(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,16);
+    el.value = v.replace(/(\d{4})/g,'$1 ').trim();
+  }
+  function formatExpiry(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,4);
+    if (v.length >= 2) v = v.substring(0,2) + ' / ' + v.substring(2);
+    el.value = v;
+  }
+
+  function showError(msg) {
+    const el = document.getElementById('formError');
+    el.textContent = msg; el.style.display = 'block';
+  }
+  function hideError() {
+    document.getElementById('formError').style.display = 'none';
+  }
+
+  function handlePayment() {
+    hideError();
+    const email = document.getElementById('emailInput').value.trim();
+    const card = document.getElementById('cardNum').value.replace(/\s/g,'');
+    const expiry = document.getElementById('expiry').value.replace(/\s/g,'');
+    const cvc = document.getElementById('cvc').value.trim();
+
+    if (!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+      showError('Please enter a valid email address.'); return;
+    }
+    if (card.length !== 16) {
+      showError('Please enter a valid 16-digit card number.'); return;
+    }
+    if (expiry.length < 5) {
+      showError('Please enter a valid expiry date (MM / YY).'); return;
+    }
+    if (cvc.length < 3) {
+      showError('Please enter a valid CVC (3–4 digits).'); return;
+    }
+
+    // Simulate payment processing
+    const btn = document.getElementById('payBtn');
+    btn.disabled = true;
+    document.getElementById('payBtnText').textContent = 'Processing…';
+    document.getElementById('payBtnSpinner').style.display = 'inline';
+
+    setTimeout(() => {
+      document.getElementById('formStep').style.display = 'none';
+      document.getElementById('successStep').style.display = 'block';
+    }, 1800);
+  }
+
+  function downloadPDF() {
+    const binary = atob(PDF_DATA);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    const blob = new Blob([bytes], { type: 'application/pdf' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'Kolkata-4-Day-Guide.pdf';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-title">কলকাতা</div>
+  <div class="footer-sub">City of Joy · West Bengal, India · 22°N 88°E</div>
+  <div style="margin-top:1.5rem; font-size:0.7rem; color:rgba(247,240,228,0.15); letter-spacing:0.08em;">
+    An independent visitor's guide · Not affiliated with any government body
+  </div>
+</footer>
+
+<script>
+  // NAV scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // Intersection Observer for reveal animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 0);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
